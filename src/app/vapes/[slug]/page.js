@@ -48,7 +48,7 @@ export default async function VapeDetailPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: item.name,
-    image: `https://vapeshopdelhi.in${encodeURI(item.image)}`,
+    image: `https://www.vapeshopsindelhi.com${encodeURI(item.image)}`,
     description: item.description,
     brand: {
       "@type": "Brand",
@@ -56,7 +56,7 @@ export default async function VapeDetailPage({ params }) {
     },
     offers: {
       "@type": "Offer",
-      url: `https://vapeshopdelhi.in/vapes/${item.slug}`,
+      url: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
       priceCurrency: "INR",
       price: item.price,
       availability: "https://schema.org/InStock",

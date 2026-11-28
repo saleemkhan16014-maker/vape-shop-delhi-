@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 
 export const metadata = {
-  metadataBase: new URL("https://vapeshopdelhi.in"),
+  metadataBase: new URL("https://www.vapeshopsindelhi.com"),
   alternates: {
     canonical: "/",
   },
@@ -29,7 +29,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://vapeshopdelhi.in",
+    url: "https://www.vapeshopsindelhi.com",
     siteName: "Vape Shop Delhi",
     title: "Vape Shop Delhi — Original Vapes & Same-Day Delivery in Delhi NCR",
     description:
@@ -67,7 +67,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Store",
   name: "Vape Shop Delhi",
-  url: "https://vapeshopdelhi.in",
+  url: "https://www.vapeshopsindelhi.com",
   telephone: "+91-74045-63603",
   description:
     "Online vape store in Delhi NCR offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with same-day delivery.",

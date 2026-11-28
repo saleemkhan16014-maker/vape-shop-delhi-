@@ -1,10 +1,10 @@
 import { CATALOG_ITEMS } from "@/data/catalog";
 import { BLOG_POSTS } from "@/data/blogs";
 
-const BASE_URL = "https://vapeshopdelhi.in";
+const BASE_URL = "https://www.vapeshopsindelhi.com";
 
 export default function sitemap() {
-  const lastModified = new Date("2026-11-27");
+  const lastModified = new Date("2026-11-28");
 
   const staticRoutes = [
     {

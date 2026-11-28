@@ -6,7 +6,7 @@ export default function robots() {
         allow: "/",
       },
     ],
-    sitemap: "https://vapeshopdelhi.in/sitemap.xml",
-    host: "https://vapeshopdelhi.in",
+    sitemap: "https://www.vapeshopsindelhi.com/sitemap.xml",
+    host: "https://www.vapeshopsindelhi.com",
   };
 }
