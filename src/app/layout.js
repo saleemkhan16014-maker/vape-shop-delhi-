@@ -15,10 +15,11 @@ export const metadata = {
     template: "%s | Vape Shop Delhi",
   },
   description:
-    "Best Vape Shop in Delhi NCR for 100% original disposable vapes, refillable pod systems, and nicotine salts. Enjoy express 2-hour same-day delivery across Delhi, Gurugram, and Noida.",
+    "Vape Shop Delhi — Delhi NCR's #1 online vape store for 100% original disposable vapes, pod systems, IQOS, and nicotine salts with 2-hour same-day delivery across Delhi, Gurugram & Noida.",
   keywords: [
     "vape shop delhi",
     "best vape shop in delhi",
+    "vape shop in delhi",
     "online vape store delhi",
     "original vapes delhi",
     "same day vape delivery delhi",
@@ -67,10 +68,16 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Store",
   name: "Vape Shop Delhi",
+  alternateName: "Best Vape Shop in Delhi",
   url: "https://www.vapeshopsindelhi.com",
+  image: "https://www.vapeshopsindelhi.com/logo.png",
   telephone: "+91-74045-63603",
   description:
-    "Online vape store in Delhi NCR offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with same-day delivery.",
+    "Vape Shop Delhi — Delhi NCR's #1 online vape store offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with 2-hour same-day delivery.",
+  sameAs: [
+    "https://www.vapeshopsindelhi.com/delhi-delivery",
+    "https://www.vapeshopsindelhi.com/blog",
+  ],
   address: {
     "@type": "PostalAddress",
     addressLocality: "New Delhi",

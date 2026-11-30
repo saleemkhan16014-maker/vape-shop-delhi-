@@ -48,6 +48,7 @@ export default async function VapeDetailPage({ params }) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: item.name,
+    sku: item.id,
     image: `https://www.vapeshopsindelhi.com${encodeURI(item.image)}`,
     description: item.description,
     brand: {
@@ -59,7 +60,45 @@ export default async function VapeDetailPage({ params }) {
       url: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
       priceCurrency: "INR",
       price: item.price,
+      priceValidUntil: "2027-12-31",
+      itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: 0,
+          currency: "INR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "IN",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 1,
+            unitCode: "DAY",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "IN",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 7,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
+      },
     },
     aggregateRating: {
       "@type": "AggregateRating",
@@ -68,11 +107,40 @@ export default async function VapeDetailPage({ params }) {
     },
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Vapes & Pods",
+        item: "https://www.vapeshopsindelhi.com/#collections",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: item.name,
+        item: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <div className="site-container py-6 sm:py-8 space-y-10">
         {/* Breadcrumb */}
