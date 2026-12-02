@@ -103,12 +103,6 @@ export default function HeroSlider() {
       className="section-spacing bg-white"
     >
       <div className="site-container">
-        {/* Primary SEO Heading for the Homepage */}
-        <h1 className="sr-only">
-          Vape Shop Delhi — Original Disposable Vapes, Pod Systems &amp; Same-Day
-          Delivery in Delhi NCR
-        </h1>
-
         <div
           className="group relative w-full overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-slate-50 shadow-sm"
           onMouseEnter={() => setIsPaused(true)}

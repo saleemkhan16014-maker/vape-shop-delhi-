@@ -49,14 +49,14 @@ export default function TrustHighlights() {
               <span>Vape Shop Delhi</span>
             </div>
 
-            <h2
+            <h1
               id="delhi-trust-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#001c5c] leading-tight"
             >
               Vape Shop Delhi &mdash;{" "}
               <span className="text-[#c20117]">100% Authentic Vapes</span> &amp;
               Same-Day Delivery
-            </h2>
+            </h1>
 
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
               Order genuine scratch-QR verified disposable vapes, refillable pod

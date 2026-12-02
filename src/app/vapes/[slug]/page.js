@@ -311,24 +311,37 @@ export default async function VapeDetailPage({ params }) {
               About {item.name}
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-              {item.description}
+              {item.description} Engineered with {item.spec} and{" "}
+              {item.battery}, it is available in{" "}
+              {item.flavors?.join(", ")} for same-day doorstep dispatch across
+              South Delhi, Connaught Place, Dwarka, Rohini, Gurugram, and Noida.
             </p>
             <div className="space-y-2.5 pt-1">
               <h3 className="text-base font-bold text-[#001c5c]">
-                Why Buy from Vape Shop Delhi?
+                Why Buy {item.name} from Vape Shop Delhi?
               </h3>
               <ul className="space-y-2 text-sm text-slate-600">
                 <li>
-                  <strong className="text-[#001c5c]">Fastest Local Delivery:</strong>{" "}
-                  Express riders stationed across Delhi NCR deliver within 2 hours.
+                  <strong className="text-[#001c5c]">
+                    Authentic {item.brand} Stock:
+                  </strong>{" "}
+                  Every {item.category.toLowerCase()} unit carries an
+                  un-scratched hologram QR code verifiable on {item.brand}&apos;s
+                  official portal.
                 </li>
                 <li>
-                  <strong className="text-[#001c5c]">100% Genuine Guaranteed:</strong>{" "}
-                  Every pack carries an un-scratched hologram QR code.
+                  <strong className="text-[#001c5c]">
+                    2-Hour Express Delhi NCR Delivery:
+                  </strong>{" "}
+                  Stationed riders across Delhi NCR deliver {item.name} in plain,
+                  tamper-evident packaging.
                 </li>
                 <li>
-                  <strong className="text-[#001c5c]">Complete Privacy:</strong>{" "}
-                  Plain, unbranded outer parcel with discreet billing.
+                  <strong className="text-[#001c5c]">
+                    Flexible COD &amp; Instant UPI:
+                  </strong>{" "}
+                  Pay via Cash on Delivery or UPI at your doorstep after
+                  checking the factory seal.
                 </li>
               </ul>
             </div>

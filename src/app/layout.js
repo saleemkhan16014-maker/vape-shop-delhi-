@@ -10,12 +10,17 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
   title: {
-    default: "Vape Shop Delhi — Original Vapes, Pod Systems & Same-Day Delivery",
+    default: "Vape Shop Delhi — Original Vapes & Same-Day Delivery",
     template: "%s | Vape Shop Delhi",
   },
   description:
-    "Vape Shop Delhi — Delhi NCR's #1 online vape store for 100% original disposable vapes, pod systems, IQOS, and nicotine salts with 2-hour same-day delivery across Delhi, Gurugram & Noida.",
+    "Vape Shop Delhi — #1 online vape store in Delhi NCR for 100% original disposable vapes, pod systems, IQOS & nic salts with 2-hour same-day delivery.",
   keywords: [
     "vape shop delhi",
     "best vape shop in delhi",
