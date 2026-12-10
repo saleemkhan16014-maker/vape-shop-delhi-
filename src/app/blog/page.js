@@ -16,6 +16,16 @@ export const metadata = {
     "vape delivery delhi ncr guide",
     "nicotine salts delhi",
   ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://www.vapeshopsindelhi.com/blog",
+    siteName: "Vape Shop Delhi",
+    title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips | Vape Shop Delhi",
+    description:
+      "18 expert guides from Vape Shop Delhi on best disposable vapes, QR verification, pod systems & 45-min Delhi NCR delivery.",
+    images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "Vape Shop Delhi Blog" }],
+  },
 };
 
 export default function BlogPage() {

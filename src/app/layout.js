@@ -71,45 +71,83 @@ export const metadata = {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Store",
-  name: "Vape Shop Delhi",
-  alternateName: "Best Vape Shop in Delhi",
-  url: "https://www.vapeshopsindelhi.com",
-  image: "https://www.vapeshopsindelhi.com/logo.png",
-  telephone: "+91-74045-63603",
-  description:
-    "Vape Shop Delhi — Delhi NCR's #1 online vape store offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with 2-hour same-day delivery.",
-  sameAs: [
-    "https://www.vapeshopsindelhi.com/delhi-delivery",
-    "https://www.vapeshopsindelhi.com/blog",
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": "https://www.vapeshopsindelhi.com/#store",
+      name: "Vape Shop Delhi",
+      alternateName: ["Best Vape Shop in Delhi", "Vape Store Delhi NCR"],
+      url: "https://www.vapeshopsindelhi.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.vapeshopsindelhi.com/logo.png",
+        width: 512,
+        height: 512,
+      },
+      image: [
+        "https://www.vapeshopsindelhi.com/logo.png",
+        "https://www.vapeshopsindelhi.com/banner/banner1.png",
+      ],
+      telephone: "+91-74045-63603",
+      description:
+        "Vape Shop Delhi — Delhi NCR's #1 online vape store offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with 2-hour same-day delivery.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "New Delhi",
+        addressRegion: "DL",
+        postalCode: "110001",
+        addressCountry: "IN",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "10:00",
+        closes: "23:30",
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "5.0",
+        reviewCount: "20",
+      },
+      areaServed: [
+        "Delhi",
+        "New Delhi",
+        "South Delhi",
+        "Connaught Place",
+        "Greater Kailash",
+        "Dwarka",
+        "Saket",
+        "Vasant Vihar",
+        "Rajouri Garden",
+        "Karol Bagh",
+        "Rohini",
+        "Mayur Vihar",
+        "Gurugram",
+        "Noida",
+        "Faridabad",
+        "Ghaziabad",
+      ],
+      priceRange: "₹₹",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.vapeshopsindelhi.com/#website",
+      name: "Vape Shop Delhi",
+      url: "https://www.vapeshopsindelhi.com/",
+      inLanguage: "en-IN",
+      publisher: {
+        "@id": "https://www.vapeshopsindelhi.com/#store",
+      },
+    },
   ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "New Delhi",
-    addressRegion: "DL",
-    addressCountry: "IN",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "10:00",
-    closes: "23:30",
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "20",
-  },
-  areaServed: ["Delhi", "New Delhi", "Gurugram", "Noida", "Dwarka"],
-  priceRange: "₹₹",
 };
 
 export default function RootLayout({ children }) {

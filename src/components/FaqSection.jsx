@@ -164,18 +164,20 @@ export default function FaqSection() {
                     </button>
                   </h3>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="px-4 pb-5 sm:px-6 sm:pb-6 pl-[62px] sm:pl-[74px]"
-                    >
-                      <p className="text-sm leading-relaxed text-slate-600">
-                        {item.answer}
-                      </p>
-                    </div>
-                  )}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={
+                      isOpen
+                        ? "px-4 pb-5 sm:px-6 sm:pb-6 pl-[62px] sm:pl-[74px]"
+                        : "hidden"
+                    }
+                  >
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {item.answer}
+                    </p>
+                  </div>
                 </div>
               );
             })}

@@ -303,4 +303,148 @@ export const BLOG_POSTS = [
     summaryAdvice:
       "Ready to order? Tap WhatsApp Order anytime between 10:00 AM and 11:30 PM for same-day Delhi NCR delivery.",
   },
+  {
+    slug: "nasty-bolt-50k-connaught-place-delhi-delivery",
+    title: "Nasty Bolt 50K Vape in Connaught Place & Delhi: Price, Flavors & Instant Delivery",
+    excerpt:
+      "Why Nasty Bolt 50K Hyppe is trending in Connaught Place and Central Delhi—50,000 puffs, Hyper Boost mode, and 45-minute express delivery from Vape Shop Delhi.",
+    date: "02 May 2026",
+    readTime: "5 min read",
+    category: "Device Reviews",
+    author: "VSD Hardware Lab",
+    introQuote:
+      "Looking for Bolt vape delivery in Connaught Place? The Nasty Bolt 50K pairs 50,000 puffs with dual Hyper Boost output and reaches Central Delhi in 45–75 minutes.",
+    sections: [
+      {
+        heading: "Why Nasty Bolt 50K Leads Connaught Place Orders",
+        body: "With an OLED battery and liquid percentage screen, adjustable airflow, and 5% smooth nicotine salt formulation, the Nasty Bolt 50K lasts weeks even for heavy daily commuters around Rajiv Chowk, Janpath, and Barakhamba Road.",
+      },
+      {
+        heading: "45-Minute Bolt Vape Delivery in Connaught Place",
+        body: "Our Connaught Place Outer Circle hub keeps fresh factory-sealed Nasty Bolt 50K stock ready for discreet office, hotel, or home handoff with Cash on Delivery and instant UPI.",
+      },
+    ],
+    summaryAdvice:
+      "Order the original Nasty Bolt 50K from Vape Shop Delhi for 45–75 minute Connaught Place and Delhi NCR delivery.",
+  },
+  {
+    slug: "vape-instant-delivery-delhi-ncr-45-minutes",
+    title: "Vape Instant Delivery in Delhi NCR: How to Get Sealed Vapes in 45–90 Minutes",
+    excerpt:
+      "Need instant vape delivery in Delhi? Learn how Vape Shop Delhi's 36 hyperlocal dispatch hubs deliver ELFBAR, IGET, Lost Mary & pods across Delhi NCR in under 2 hours.",
+    date: "06 May 2026",
+    readTime: "4 min read",
+    category: "Delhi Delivery",
+    author: "VSD Logistics Team",
+    introQuote:
+      "Instant vape delivery in Delhi NCR is possible because we operate 36 local courier hubs across South Delhi, CP, Dwarka, Gurugram, and Noida instead of shipping from out-of-state warehouses.",
+    sections: [
+      {
+        heading: "Point-to-Point Express Riders (10 AM – 11:30 PM)",
+        body: "As soon as you confirm your device and pincode on WhatsApp, our nearest rider picks up your sealed box and delivers directly to your gate within 45 to 90 minutes.",
+      },
+      {
+        heading: "Verify QR Code Before Paying via COD or UPI",
+        body: "Every instant delivery order arrives in plain unbranded packaging and carries a scratch-QR authenticity seal you can scan on the manufacturer's website.",
+      },
+    ],
+    summaryAdvice:
+      "Check all 36 instant delivery hubs on our Delhi Delivery page and place your order via WhatsApp.",
+  },
+  {
+    slug: "lost-mary-pineapple-lime-mt35000-review-delhi",
+    title: "Lost Mary Pineapple Lime & MT35000 Flavors in Delhi: Honest Taste & Puff Review",
+    excerpt:
+      "Detailed flavor review of Lost Mary Pineapple Lime, Baja Splash, and Strawberry Ice in Delhi NCR—sweetness balance, icy finish, and 2-hour doorstep delivery.",
+    date: "10 May 2026",
+    readTime: "4 min read",
+    category: "Device Reviews",
+    author: "VSD Editorial Team",
+    introQuote:
+      "Lost Mary Pineapple Lime is one of Delhi's favorite tropical-citrus profiles—blending tangy lime zest with sweet chilled pineapple on dual mesh coils.",
+    sections: [
+      {
+        heading: "Flavor Profile & Cooling Balance",
+        body: "Unlike overly sugary disposables, Lost Mary Pineapple Lime balances crisp citrus acidity with a clean icy exhale that stays consistent across Smooth and Turbo modes.",
+      },
+      {
+        heading: "Where to Buy Original Lost Mary in Delhi",
+        body: "Order QR-verified Lost Mary MT35000 and BM6000 devices from Vape Shop Delhi with 2-hour same-day delivery across South Delhi, CP, Dwarka, Gurugram, and Noida.",
+      },
+    ],
+    summaryAdvice:
+      "Message Vape Shop Delhi on WhatsApp to check today's fresh Lost Mary flavor stock in your Delhi NCR pincode.",
+  },
+  {
+    slug: "how-to-buy-vape-pod-system-online-delhi",
+    title: "How to Buy a Vape Pod System Online in Delhi (2026 Beginner & Upgrade Guide)",
+    excerpt:
+      "Thinking about buying a vape pod in Delhi? Compare Uwell Caliburn G3/G4/G5, Vaporesso XROS, and VOOPOO Argus pod kits with coil costs and COD delivery.",
+    date: "14 May 2026",
+    readTime: "6 min read",
+    category: "Buying Guides",
+    author: "VSD Hardware Lab",
+    introQuote:
+      "Buying a refillable vape pod in Delhi cuts monthly vaping costs in half while giving you cleaner flavor and zero battery waste.",
+    sections: [
+      {
+        heading: "Top Refillable Vape Pods Stocked in Delhi",
+        body: "Uwell Caliburn G4 Pro, Caliburn G3 Pro, VOOPOO Argus G2 Mini, and Vaporesso GTX ONE Pro are our top-rated pod systems because replacement cartridges are always in local Delhi stock.",
+      },
+      {
+        heading: "Pairing Your Pod Kit with Nicotine Salts",
+        body: "Use 0.8ohm or 1.0ohm mesh pods with 20mg–30mg 50VG/50PG nicotine salts for a smooth, cigarette-like draw without leaking or burnt hits.",
+      },
+    ],
+    summaryAdvice:
+      "Explore our Pod & Mod Kits collection at Vape Shop Delhi for same-day delivery and spare cartridge bundles.",
+  },
+  {
+    slug: "vape-price-in-delhi-2026-complete-rate-list",
+    title: "Vape Price in Delhi (2026): ELFBAR, IGET, Lost Mary & Caliburn Cost Guide",
+    excerpt:
+      "How much does an original vape cost in Delhi? View realistic Delhi NCR pricing for 13K–50K puff disposables, refillable pod kits, and IQOS devices.",
+    date: "18 May 2026",
+    readTime: "5 min read",
+    category: "Buying Guides",
+    author: "VSD Editorial Team",
+    introQuote:
+      "Suspiciously cheap vapes in Delhi are almost always counterfeit clones. Here is what genuine QR-verified devices actually cost across Delhi NCR in 2026.",
+    sections: [
+      {
+        heading: "Disposable Vape Prices in Delhi NCR",
+        body: "Authentic 10,000 to 50,000 puff disposables from ELFBAR, IGET, Lost Mary, and Nasty Bolt typically range from ₹1,699 to ₹2,700 depending on puff capacity and screen features.",
+      },
+      {
+        heading: "Refillable Pod Kits & IQOS ILUMA Pricing",
+        body: "Original Uwell Caliburn and VOOPOO pod kits start around ₹2,499–₹3,999, while genuine IQOS ILUMA i One and Prime kits range from ₹4,999 to ₹8,999 with sealed same-day delivery.",
+      },
+    ],
+    summaryAdvice:
+      "Visit our live Vape Price List Delhi page to compare all 40 devices and order via WhatsApp with COD.",
+  },
+  {
+    slug: "elfbar-ice-king-40k-vs-raya-d3-pro-delhi",
+    title: "ELFBAR Ice King 40K vs ELFBAR Raya D3 Pro: Which Should You Buy in Delhi?",
+    excerpt:
+      "Comparing ELFBAR Ice King 40,000 puffs adjustable cooling against ELFBAR Raya D3 Pro 30K in Delhi NCR—puff longevity, ice levels, and flavor clarity.",
+    date: "22 May 2026",
+    readTime: "5 min read",
+    category: "Device Reviews",
+    author: "VSD Hardware Lab",
+    introQuote:
+      "ELFBAR dominates Delhi disposable orders with two flagship lines: the ultra-cool Ice King 40K and the sleek 3-mode Raya D3 Pro.",
+    sections: [
+      {
+        heading: "Adjustable Ice Control vs 3-Power Modes",
+        body: "Choose ELFBAR Ice King 40K if you love customizing menthol chill across 5 levels—ideal for Delhi summers. Choose Raya D3 Pro if you prefer toggling Lite, Smooth, and Turbo wattage.",
+      },
+      {
+        heading: "Same-Day QR-Verified Delivery Across Delhi",
+        body: "Both models ship factory-sealed from Vape Shop Delhi with 2-hour delivery across South Delhi, CP, Dwarka, Rohini, Gurugram, and Noida.",
+      },
+    ],
+    summaryAdvice:
+      "Browse our ELFBAR Delhi brand page to compare Ice King 40K, Raya D3 Pro, and Sobo 40K prices.",
+  },
 ];

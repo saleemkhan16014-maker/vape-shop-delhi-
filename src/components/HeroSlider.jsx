@@ -18,15 +18,15 @@ const BANNERS = [
     desktopSrc: "/banner/banner2.png",
     mobileSrc: "/banner/mobilebanner2.png",
     alt: "Best Online Vape Store in Delhi - Authentic Nicotine Salts, Refillable Pods and Doorstep Delivery Across Delhi",
-    href: "#brands",
+    href: "/vapes",
   },
 ];
 
 // Extended track: [lastClone, ...BANNERS, firstClone] for seamless infinite loop
 const SLIDES = [
-  { ...BANNERS[BANNERS.length - 1], key: "clone-last" },
-  ...BANNERS.map((b) => ({ ...b, key: b.id })),
-  { ...BANNERS[0], key: "clone-first" },
+  { ...BANNERS[BANNERS.length - 1], key: "clone-last", isClone: true },
+  ...BANNERS.map((b) => ({ ...b, key: b.id, isClone: false })),
+  { ...BANNERS[0], key: "clone-first", isClone: true },
 ];
 
 export default function HeroSlider() {
@@ -123,18 +123,20 @@ export default function HeroSlider() {
           >
             {SLIDES.map((slide, idx) => {
               const isPriority = idx === 1;
+              const imgAlt = slide.isClone ? "" : slide.alt;
               return (
                 <Link
                   key={slide.key}
                   href={slide.href}
+                  aria-hidden={slide.isClone ? "true" : undefined}
                   className="relative block w-full shrink-0 focus:outline-none"
-                  tabIndex={idx === currentIndex ? 0 : -1}
+                  tabIndex={!slide.isClone && idx === currentIndex ? 0 : -1}
                 >
                   {/* Desktop Banner (md and above) */}
                   <div className="hidden md:block w-full">
                     <Image
                       src={slide.desktopSrc}
-                      alt={slide.alt}
+                      alt={imgAlt}
                       width={1600}
                       height={600}
                       priority={isPriority}
@@ -147,7 +149,7 @@ export default function HeroSlider() {
                   <div className="block md:hidden w-full">
                     <Image
                       src={slide.mobileSrc}
-                      alt={slide.alt}
+                      alt={imgAlt}
                       width={800}
                       height={900}
                       priority={isPriority}

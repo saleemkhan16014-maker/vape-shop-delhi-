@@ -6,6 +6,7 @@ import Link from "next/link";
 import { FiShield, FiHeart, FiPlus, FiCheckCircle } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { CATALOG_ITEMS, CATALOG_CATEGORIES } from "@/data/catalog";
+import { COLLECTIONS } from "@/data/collections";
 import { useStore } from "@/context/StoreContext";
 
 export default function CatalogSection() {
@@ -190,6 +191,25 @@ export default function CatalogSection() {
               </article>
             );
           })}
+        </div>
+
+        {/* Dedicated Indexable Collection Links */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <Link
+            href="/vapes"
+            className="rounded-full bg-[#001c5c] px-4 py-2 text-xs font-bold text-white hover:bg-[#c20117] transition-colors"
+          >
+            Explore All 40 Vapes
+          </Link>
+          {COLLECTIONS.map((col) => (
+            <Link
+              key={col.slug}
+              href={`/collections/${col.slug}`}
+              className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-[#001c5c] hover:border-[#001c5c] hover:bg-white transition-colors"
+            >
+              {col.title}
+            </Link>
+          ))}
         </div>
       </div>
     </section>

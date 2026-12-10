@@ -850,31 +850,51 @@ export const SEARCHABLE_LOCATIONS = [
   {
     name: "South Delhi (Hauz Khas & Saket)",
     pincode: "110016 / 110017",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/south-delhi",
   },
   {
     name: "Connaught Place & Central Delhi",
     pincode: "110001 / 110005",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/connaught-place",
   },
   {
     name: "Dwarka & Sub-City",
     pincode: "110075 / 110078",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/dwarka",
   },
   {
     name: "Gurugram & DLF Cyber City",
     pincode: "122002 / 122009",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/gurugram",
   },
   {
     name: "Noida Sector 18 & Expressway",
     pincode: "201301 / 201304",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/noida",
   },
   {
     name: "Rohini & Pitampura",
     pincode: "110085 / 110034",
-    href: "/delhi-delivery",
+    href: "/delhi-delivery/rohini",
+  },
+  {
+    name: "Greater Kailash & Defence Colony",
+    pincode: "110048 / 110024",
+    href: "/delhi-delivery/greater-kailash",
+  },
+  {
+    name: "Karol Bagh & Patel Nagar",
+    pincode: "110005 / 110008",
+    href: "/delhi-delivery/karol-bagh",
+  },
+  {
+    name: "Saket & Malviya Nagar",
+    pincode: "110017 / 110030",
+    href: "/delhi-delivery/saket",
+  },
+  {
+    name: "Lajpat Nagar & South Extension",
+    pincode: "110024 / 110049",
+    href: "/delhi-delivery/lajpat-nagar",
   },
 ];

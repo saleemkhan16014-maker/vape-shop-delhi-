@@ -8,61 +8,40 @@ import {
   FiAlertTriangle,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { DELHI_LOCATIONS } from "@/data/locations";
 
 const VAPE_CATEGORIES = [
-  { label: "Disposable Vapes", href: "/#collections" },
-  { label: "Heated Tobacco Kits (IQOS)", href: "/#collections" },
-  { label: "Refillable Pod & Mod Kits", href: "/#collections" },
-  { label: "Nicotine Salts & VGOD", href: "/#collections" },
-  { label: "Vape Guides & Blog", href: "/blog" },
+  { label: "Disposable Vapes Delhi", href: "/collections/disposables" },
+  { label: "Heated Tobacco (IQOS)", href: "/collections/heated-devices" },
+  { label: "Pod & Mod Kits Delhi", href: "/collections/pod-mod-kits" },
+  { label: "Nicotine Salts & VGOD", href: "/collections/nic-salts-kits" },
+  { label: "Coils & Replacement Pods", href: "/collections/coils-pods" },
+  { label: "All 40 Vapes Catalog", href: "/vapes" },
 ];
 
 const DELHI_AREAS = [
-  { label: "Vape Delivery South Delhi", href: "/delhi-delivery#south-delhi" },
+  { label: "Vape Shop South Delhi", href: "/delhi-delivery/south-delhi" },
   {
-    label: "Vape Delivery Connaught Place",
-    href: "/delhi-delivery#connaught-place",
+    label: "Vape Shop Connaught Place",
+    href: "/delhi-delivery/connaught-place",
   },
-  { label: "Vape Store Dwarka", href: "/delhi-delivery#dwarka" },
-  { label: "Vape Delivery Gurugram", href: "/delhi-delivery#gurugram" },
-  { label: "Vape Delivery Noida", href: "/delhi-delivery#noida" },
-  { label: "Vape Delivery Rohini", href: "/delhi-delivery#rohini" },
+  { label: "Vape Shop Dwarka", href: "/delhi-delivery/dwarka" },
+  { label: "Vape Shop Gurugram", href: "/delhi-delivery/gurugram" },
+  { label: "Vape Shop Noida", href: "/delhi-delivery/noida" },
+  { label: "Vape Shop Rohini", href: "/delhi-delivery/rohini" },
 ];
 
 const OFFICIAL_BRANDS = [
-  { label: "ELFBAR", href: "/vapes/elfbar-ice-king-40k-puffs" },
-  { label: "IGET", href: "/vapes/iget-move-b50000-blueberry-raspberry-ice" },
-  { label: "IQOS ILUMA", href: "/vapes/iqos-iluma-i-prime-kit" },
-  { label: "VGOD", href: "/vapes/vgod-cubano-black-tobacco-60w-kit" },
-  { label: "ELFBAR Raya D3", href: "/vapes/elfbar-raya-d3-pro-30k-black-gold" },
-  { label: "ELFBAR Sobo 40K", href: "/vapes/elfbar-raya-sobo-40k-gold-edition" },
-  { label: "IGET B5000", href: "/vapes/iget-b5000-blueberry-ice-40k" },
-  { label: "Pro Tube 60W", href: "/vapes/refillable-sub-ohm-vape-pen-kit-60w" },
-];
-
-const SEO_KEYWORDS = [
-  "#vapeshopdelhi",
-  "#vapestoreindelhi",
-  "#buyvapeonlinedelhi",
-  "#disposablevapedelhi",
-  "#vapedeliverydelhi",
-  "#vapeshopnearmedelhi",
-  "#vapeshopsouthdelhi",
-  "#vapeshopconnaughtplace",
-  "#vapeshopdwarka",
-  "#vapeshopgurugram",
-  "#vapeshopnoida",
-  "#vapeshoprohini",
-  "#elfbariceking40kdelhi",
-  "#elfbarrayad3delhi",
-  "#igetmoveb50000delhi",
-  "#igetb5000delhi",
-  "#iqosilumaidelhi",
-  "#vgodcubanodelhi",
-  "#nicotinesaltsdelhi",
-  "#podkitsdelhi",
-  "#cashondeliveryvapedelhi",
-  "#samedayvapedeliverydelhi",
+  { label: "ELFBAR", href: "/brands/elfbar" },
+  { label: "IGET", href: "/brands/iget" },
+  { label: "Lost Mary", href: "/brands/lost-mary" },
+  { label: "IQOS ILUMA", href: "/brands/iqos" },
+  { label: "Uwell Caliburn", href: "/brands/uwell" },
+  { label: "Nasty Bolt", href: "/brands/nasty" },
+  { label: "Vaporesso", href: "/brands/vaporesso" },
+  { label: "VOOPOO", href: "/brands/voopoo" },
+  { label: "Geekvape", href: "/brands/geekvape" },
+  { label: "VGOD", href: "/brands/vgod" },
 ];
 
 export default function Footer() {
@@ -133,9 +112,9 @@ export default function Footer() {
 
           {/* Column 2: Vape Categories */}
           <nav aria-label="Vape categories" className="lg:col-span-2 space-y-3.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
               Vape Categories
-            </h2>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {VAPE_CATEGORIES.map((item) => (
                 <li key={item.label}>
@@ -159,9 +138,9 @@ export default function Footer() {
             aria-label="Delhi NCR express delivery areas"
             className="lg:col-span-3 space-y-3.5"
           >
-            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
               Delhi NCR Express Areas
-            </h2>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               {DELHI_AREAS.map((area) => (
                 <li key={area.label}>
@@ -182,9 +161,9 @@ export default function Footer() {
 
           {/* Column 4: Official Brands In-Store */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-white">
               Official Brands In-Store
-            </h2>
+            </p>
             <div className="flex flex-wrap gap-2">
               {OFFICIAL_BRANDS.map((brand) => (
                 <Link
@@ -210,23 +189,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Popular Searches & Local SEO Keywords */}
-        <div className="border-t border-white/15 pt-7 space-y-3.5">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-white/90">
-            Popular Searches &amp; Local Keywords in Delhi:
-          </h2>
+        {/* All 18 Delhi NCR Location Delivery Hubs */}
+        <nav
+          aria-label="All Delhi NCR delivery hubs"
+          className="border-t border-white/15 pt-7 space-y-3.5"
+        >
+          <p className="text-xs font-bold uppercase tracking-wider text-white/90">
+            Same-Day Vape Delivery Hubs Across Delhi NCR:
+          </p>
           <div className="flex flex-wrap gap-2">
-            {SEO_KEYWORDS.map((keyword) => (
+            {DELHI_LOCATIONS.map((loc) => (
               <Link
-                key={keyword}
-                href="/#collections"
-                className="rounded-md border border-white/15 bg-[#001444] px-2.5 py-1 text-[11px] sm:text-xs text-white/80 hover:border-white/40 hover:text-white transition-colors"
+                key={loc.slug}
+                href={`/delhi-delivery/${loc.slug}`}
+                className="rounded-md border border-white/15 bg-[#001444] px-2.5 py-1 text-[11px] sm:text-xs text-white/85 hover:border-white/40 hover:text-white transition-colors"
               >
-                {keyword}
+                Vape Shop {loc.shortName}
               </Link>
             ))}
           </div>
-        </div>
+        </nav>
 
         {/* Age Warning Notice */}
         <div
@@ -256,14 +238,38 @@ export default function Footer() {
         <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/75">
           <p>&copy; {currentYear} Vape Shop Delhi. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/blog" className="hover:text-white transition-colors">
-              Vaping Guides &amp; Blog
+            <Link href="/vapes" className="hover:text-white transition-colors">
+              All Vapes
             </Link>
             <span aria-hidden="true" className="text-white/30">
               |
             </span>
-            <Link href="/#faq" className="hover:text-white transition-colors">
-              FAQs
+            <Link href="/brands" className="hover:text-white transition-colors">
+              Brands
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/vape-price-list-delhi"
+              className="hover:text-white transition-colors"
+            >
+              Price List
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/qr-verification-guide"
+              className="hover:text-white transition-colors"
+            >
+              QR Check
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link href="/blog" className="hover:text-white transition-colors">
+              Vaping Guides &amp; Blog
             </Link>
             <span aria-hidden="true" className="text-white/30">
               |

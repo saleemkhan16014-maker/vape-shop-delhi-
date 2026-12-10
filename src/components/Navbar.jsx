@@ -25,8 +25,9 @@ import { BLOG_POSTS } from "@/data/blogs";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Vapes & Pods", href: "/#collections", badge: "HOT" },
-  { label: "Top Brands", href: "/#why-choose-us" },
+  { label: "Vapes & Pods", href: "/vapes", badge: "HOT" },
+  { label: "Brands", href: "/brands" },
+  { label: "Price List", href: "/vape-price-list-delhi" },
   { label: "Delhi Delivery", href: "/delhi-delivery" },
   { label: "Blog", href: "/blog" },
 ];

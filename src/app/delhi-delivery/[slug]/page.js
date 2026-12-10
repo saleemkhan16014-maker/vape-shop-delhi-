@@ -1,0 +1,444 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  FiMapPin,
+  FiClock,
+  FiShield,
+  FiTruck,
+  FiCheckCircle,
+  FiArrowRight,
+  FiArrowLeft,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { DELHI_LOCATIONS, getLocationBySlug } from "@/data/locations";
+import { CATALOG_ITEMS } from "@/data/catalog";
+
+export function generateStaticParams() {
+  return DELHI_LOCATIONS.map((loc) => ({ slug: loc.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const location = getLocationBySlug(slug);
+  if (!location) {
+    return { title: "Location Not Found" };
+  }
+
+  return {
+    alternates: {
+      canonical: `/delhi-delivery/${location.slug}`,
+    },
+    title: {
+      absolute: location.seoTitle,
+    },
+    description: location.seoDescription,
+    keywords: location.keywords,
+    openGraph: {
+      type: "website",
+      locale: "en_IN",
+      url: `https://www.vapeshopsindelhi.com/delhi-delivery/${location.slug}`,
+      siteName: "Vape Shop Delhi",
+      title: location.seoTitle,
+      description: location.seoDescription,
+      images: [
+        {
+          url: "/banner/banner1.png",
+          width: 1200,
+          height: 630,
+          alt: `Vape Shop in ${location.shortName} - Express Delivery by Vape Shop Delhi`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: location.seoTitle,
+      description: location.seoDescription,
+      images: ["/banner/banner1.png"],
+    },
+  };
+}
+
+export default async function LocationDetailPage({ params }) {
+  const { slug } = await params;
+  const location = getLocationBySlug(slug);
+
+  if (!location) {
+    notFound();
+  }
+
+  const featuredProducts = CATALOG_ITEMS.slice(0, 8);
+  const nearbyLocations = (location.nearbySlugs || [])
+    .map((s) => getLocationBySlug(s))
+    .filter(Boolean);
+
+  const localFaqs = [
+    {
+      question: `How fast is vape delivery in ${location.shortName}?`,
+      answer: `Vape Shop Delhi dispatches orders from our ${location.hub} with an estimated delivery window of ${location.time} across ${location.areas}.`,
+    },
+    {
+      question: `Which pincodes do you cover in ${location.shortName}?`,
+      answer: `Our express riders actively cover ${location.pincodes.join(", ")} and surrounding sectors near ${location.landmarks}. Message us on WhatsApp to confirm any nearby pincode.`,
+    },
+    {
+      question: `Are vapes delivered in ${location.shortName} original and discreetly packed?`,
+      answer: `Yes. Every Elfbar, IGET, Lost Mary, IQOS, and Uwell device includes an official scratch-QR seal and arrives in plain, unbranded packaging with Cash on Delivery and UPI options.`,
+    },
+  ];
+
+  const locationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Vape Shop Delhi — ${location.name} Express Delivery`,
+    serviceType: "Same-Day Vape & Pod Delivery",
+    provider: {
+      "@type": "Store",
+      "@id": "https://www.vapeshopsindelhi.com/#store",
+      name: "Vape Shop Delhi",
+      url: "https://www.vapeshopsindelhi.com/",
+      telephone: "+91-74045-63603",
+    },
+    areaServed: {
+      "@type": "Place",
+      name: location.name,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: location.shortName,
+        addressRegion: "DL",
+        postalCode: location.pincodes[0],
+        addressCountry: "IN",
+      },
+    },
+    description: location.seoDescription,
+    url: `https://www.vapeshopsindelhi.com/delhi-delivery/${location.slug}`,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Delhi NCR Locations",
+        item: "https://www.vapeshopsindelhi.com/delhi-delivery",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: location.shortName,
+        item: `https://www.vapeshopsindelhi.com/delhi-delivery/${location.slug}`,
+      },
+    ],
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: localFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
+  const waUrl = `https://wa.me/917404563603?text=${encodeURIComponent(
+    `Hi Vape Shop Delhi, I want same-day delivery in ${location.name}`
+  )}`;
+
+  return (
+    <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
+      {/* Header & Local Intro */}
+      <section
+        aria-labelledby="location-heading"
+        className="section-spacing bg-white border-b border-slate-100"
+      >
+        <div className="site-container space-y-6">
+          <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-slate-500">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="hover:text-[#001c5c] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href="/delhi-delivery"
+                  className="hover:text-[#001c5c] transition-colors"
+                >
+                  Delhi NCR Locations
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="font-semibold text-[#c20117]" aria-current="page">
+                {location.shortName}
+              </li>
+            </ol>
+          </nav>
+
+          <Link
+            href="/delhi-delivery"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#001c5c] hover:text-[#c20117] transition-colors"
+          >
+            <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>All 36 Delhi NCR Delivery Hubs</span>
+          </Link>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#001c5c]/20 bg-[#001c5c]/5 px-4 py-1.5 text-xs font-bold text-[#001c5c]">
+                <FiClock className="h-3.5 w-3.5 text-[#c20117]" aria-hidden="true" />
+                <span>Express Dispatch: {location.time}</span>
+              </div>
+
+              <h1
+                id="location-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#001c5c] leading-tight"
+              >
+                Vape Shop in{" "}
+                <span className="text-[#c20117]">{location.shortName}</span>{" "}
+                &mdash; Same-Day Delivery
+              </h1>
+
+              <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+                {location.description} {location.localGuide}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#c20117] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#001c5c] transition-colors"
+                >
+                  <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                  <span>Order in {location.shortName}</span>
+                </a>
+                <Link
+                  href="/vapes"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-[#001c5c] hover:border-[#001c5c] transition-colors"
+                >
+                  <span>Browse All Vapes</span>
+                  <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <aside
+              aria-label={`${location.shortName} dispatch details`}
+              className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50/70 p-6 space-y-4"
+            >
+              <h2 className="text-lg font-extrabold text-[#001c5c]">
+                {location.shortName} Hub Coverage
+              </h2>
+              <dl className="space-y-3 text-xs sm:text-sm">
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                    Dispatch Hub
+                  </dt>
+                  <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-[#001c5c]">
+                    <FiMapPin className="h-4 w-4 shrink-0 text-[#c20117]" aria-hidden="true" />
+                    <span>{location.hub}</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                    Neighborhoods Covered
+                  </dt>
+                  <dd className="mt-0.5 text-slate-600">{location.areas}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                    Key Landmarks &amp; Metro Access
+                  </dt>
+                  <dd className="mt-0.5 text-slate-600">{location.landmarks}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-wider text-slate-400 text-[11px]">
+                    Active Pincodes
+                  </dt>
+                  <dd className="mt-1.5 flex flex-wrap gap-2">
+                    {location.pincodes.map((pin) => (
+                      <span
+                        key={pin}
+                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#001c5c]"
+                      >
+                        {pin}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+              <div className="grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-4 text-xs font-semibold text-[#001c5c]">
+                <div className="flex items-center gap-1.5">
+                  <FiShield className="h-4 w-4 text-[#c20117]" aria-hidden="true" />
+                  <span>100% QR Verified</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <FiTruck className="h-4 w-4 text-[#c20117]" aria-hidden="true" />
+                  <span>Discreet COD &amp; UPI</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Trending Stock Available in Location */}
+      <section
+        aria-labelledby="location-products-heading"
+        className="section-spacing bg-white border-b border-slate-100"
+      >
+        <div className="site-container space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <h2
+                id="location-products-heading"
+                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#001c5c]"
+              >
+                In-Stock Vapes Ready for{" "}
+                <span className="text-[#c20117]">{location.shortName}</span>
+              </h2>
+              <p className="text-sm text-slate-600">
+                Ready for {location.time} dispatch from {location.hub}.
+              </p>
+            </div>
+            <Link
+              href="/vapes"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#001c5c] hover:text-[#c20117] transition-colors"
+            >
+              <span>View All 40 Devices</span>
+              <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {featuredProducts.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs hover:border-[#001c5c]/30 hover:shadow-md transition-all"
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+                  <Image
+                    src={item.image}
+                    alt={`${item.name} available in ${location.shortName} at Vape Shop Delhi`}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-3 space-y-1">
+                  <p className="text-[11px] font-bold uppercase text-[#c20117]">
+                    {item.brand} &bull; {item.category}
+                  </p>
+                  <h3 className="line-clamp-2 text-xs sm:text-sm font-bold text-[#001c5c]">
+                    {item.name}
+                  </h3>
+                  <p className="text-sm font-extrabold text-[#001c5c]">
+                    ₹{item.price.toLocaleString("en-IN")}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Local FAQs */}
+      <section
+        aria-labelledby="location-faq-heading"
+        className="section-spacing bg-white border-b border-slate-100"
+      >
+        <div className="site-container">
+          <div className="mx-auto max-w-4xl space-y-6">
+            <h2
+              id="location-faq-heading"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#001c5c]"
+            >
+              {location.shortName} Delivery{" "}
+              <span className="text-[#c20117]">FAQs</span>
+            </h2>
+            <div className="space-y-4">
+              {localFaqs.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs space-y-2"
+                >
+                  <h3 className="flex items-start gap-2.5 text-sm sm:text-base font-bold text-[#001c5c]">
+                    <FiCheckCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#c20117]"
+                      aria-hidden="true"
+                    />
+                    <span>{faq.question}</span>
+                  </h3>
+                  <p className="pl-6.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Nearby Delhi NCR Hubs */}
+      {nearbyLocations.length > 0 && (
+        <section
+          aria-labelledby="nearby-hubs-heading"
+          className="section-spacing bg-slate-50/70"
+        >
+          <div className="site-container space-y-5">
+            <h2
+              id="nearby-hubs-heading"
+              className="text-xl sm:text-2xl font-extrabold text-[#001c5c]"
+            >
+              Nearby Delhi NCR Express Hubs
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {nearbyLocations.map((near) => (
+                <Link
+                  key={near.slug}
+                  href={`/delhi-delivery/${near.slug}`}
+                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs hover:border-[#001c5c]/40 hover:shadow-sm transition-all space-y-1.5"
+                >
+                  <p className="text-sm font-bold text-[#001c5c]">{near.name}</p>
+                  <p className="text-xs font-semibold text-[#c20117]">
+                    {near.time}
+                  </p>
+                  <p className="text-xs text-slate-500 line-clamp-2">
+                    {near.areas}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

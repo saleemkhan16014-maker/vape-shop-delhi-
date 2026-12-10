@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiZap } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { BLOG_POSTS } from "@/data/blogs";
+import { DELHI_LOCATIONS } from "@/data/locations";
+import { BRANDS } from "@/data/brands";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -20,6 +22,29 @@ export async function generateMetadata({ params }) {
     },
     title: post.title,
     description: post.excerpt,
+    keywords: [post.category, "vape shop delhi", "vape guide delhi", "delhi ncr vape"],
+    openGraph: {
+      type: "article",
+      locale: "en_IN",
+      url: `https://www.vapeshopsindelhi.com/blog/${post.slug}`,
+      siteName: "Vape Shop Delhi",
+      title: `${post.title} | Vape Shop Delhi`,
+      description: post.excerpt,
+      images: [
+        {
+          url: "/banner/banner1.png",
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: ["/banner/banner1.png"],
+    },
   };
 }
 
@@ -36,19 +61,60 @@ export default async function BlogDetailPage({ params }) {
     3
   );
 
+  const parsedDate = new Date(post.date);
+  const isoDate = Number.isNaN(parsedDate.getTime())
+    ? "2026-04-01"
+    : parsedDate.toISOString().split("T")[0];
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.excerpt,
+    datePublished: isoDate,
+    dateModified: isoDate,
+    image: "https://www.vapeshopsindelhi.com/banner/banner1.png",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://www.vapeshopsindelhi.com/blog/${post.slug}`,
+    },
     author: {
       "@type": "Organization",
-      name: "Vape Shop Delhi",
+      name: post.author || "Vape Shop Delhi",
     },
     publisher: {
       "@type": "Organization",
       name: "Vape Shop Delhi",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.vapeshopsindelhi.com/logo.png",
+      },
     },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: "https://www.vapeshopsindelhi.com/blog",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: `https://www.vapeshopsindelhi.com/blog/${post.slug}`,
+      },
+    ],
   };
 
   return (
@@ -56,6 +122,10 @@ export default async function BlogDetailPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <article className="section-spacing bg-white">
@@ -174,6 +244,48 @@ export default async function BlogDetailPage({ params }) {
                 </a>
               </div>
             </aside>
+
+            {/* Quick Shop & Delhi Hubs Cross-Links */}
+            <section
+              aria-label="Shop Devices and Delhi NCR Delivery Hubs"
+              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 space-y-4"
+            >
+              <h2 className="text-base sm:text-lg font-extrabold text-[#001c5c]">
+                Explore Original Vapes &amp; Same-Day Delhi Hubs
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/vapes"
+                  className="rounded-full bg-[#001c5c] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#c20117] transition-colors"
+                >
+                  All 40 Vapes
+                </Link>
+                <Link
+                  href="/vape-price-list-delhi"
+                  className="rounded-full bg-[#c20117] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#001c5c] transition-colors"
+                >
+                  2026 Delhi Price List
+                </Link>
+                {BRANDS.slice(0, 6).map((b) => (
+                  <Link
+                    key={b.slug}
+                    href={`/brands/${b.slug}`}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#001c5c] hover:border-[#001c5c]"
+                  >
+                    {b.brandName} Delhi
+                  </Link>
+                ))}
+                {DELHI_LOCATIONS.slice(0, 6).map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    href={`/delhi-delivery/${loc.slug}`}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#c20117] hover:text-[#c20117]"
+                  >
+                    Vape Shop {loc.shortName}
+                  </Link>
+                ))}
+              </div>
+            </section>
 
             {/* Related Guides */}
             <section

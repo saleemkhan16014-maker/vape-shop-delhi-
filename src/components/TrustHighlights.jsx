@@ -81,9 +81,9 @@ export default function TrustHighlights() {
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
+                        <h2 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
                           {feature.title}
-                        </h3>
+                        </h2>
                         <p className="mt-0.5 text-[11px] sm:text-sm text-slate-500 leading-snug">
                           {feature.description}
                         </p>
