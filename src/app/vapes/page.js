@@ -39,8 +39,54 @@ export const metadata = {
 };
 
 export default function AllVapesPage() {
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "All Original Vapes, Pod Kits, IQOS & Nic Salts in Delhi",
+    description:
+      "Browse all 40 original disposable vapes, refillable pod systems, IQOS ILUMA kits, and nicotine salts at Vape Shop Delhi.",
+    url: "https://www.vapeshopsindelhi.com/vapes",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: CATALOG_ITEMS.length,
+      itemListElement: CATALOG_ITEMS.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: item.name,
+        url: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
+      })),
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "All Vapes & Pod Kits",
+        item: "https://www.vapeshopsindelhi.com/vapes",
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section aria-labelledby="all-vapes-heading" className="section-spacing bg-white">
         <div className="site-container space-y-8">
           <div className="space-y-4">

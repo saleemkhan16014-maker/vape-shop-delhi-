@@ -8,7 +8,7 @@ export const metadata = {
   },
   title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips",
   description:
-    "Explore 12 expert vaping guides from Vape Shop Delhi: best disposable vapes in Delhi, QR authenticity checks, pod kit comparisons, nic salts, and same-day Delhi NCR delivery.",
+    "Explore 18 expert vaping guides from Vape Shop Delhi: best disposable vapes in Delhi, QR authenticity checks, pod kit comparisons, nic salts, and same-day Delhi NCR delivery.",
   keywords: [
     "vape blog delhi",
     "best disposable vape in delhi",
@@ -73,7 +73,7 @@ export default function BlogPage() {
             </div>
           </div>
 
-          {/* Interactive Filter & 12 Blog Cards */}
+          {/* Interactive Filter & 18 Blog Cards */}
           <BlogListClient posts={BLOG_POSTS} />
         </div>
       </section>

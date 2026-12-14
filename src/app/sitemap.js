@@ -5,9 +5,15 @@ import { COLLECTIONS } from "@/data/collections";
 import { BRANDS } from "@/data/brands";
 
 const BASE_URL = "https://www.vapeshopsindelhi.com";
+const SITE_LAST_MODIFIED = new Date("2026-12-14T12:00:00+05:30");
+
+function parseBlogDate(dateStr) {
+  const parsed = new Date(dateStr);
+  return Number.isNaN(parsed.getTime()) ? SITE_LAST_MODIFIED : parsed;
+}
 
 export default function sitemap() {
-  const lastModified = new Date();
+  const lastModified = SITE_LAST_MODIFIED;
 
   const staticRoutes = [
     {
@@ -84,7 +90,7 @@ export default function sitemap() {
 
   const blogRoutes = BLOG_POSTS.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified,
+    lastModified: parseBlogDate(post.date),
     changeFrequency: "monthly",
     priority: 0.75,
   }));

@@ -211,6 +211,7 @@ const INITIAL_COUNT = 6;
 
 export default function ReviewsSection() {
   const [showAll, setShowAll] = useState(false);
+  const visibleReviews = showAll ? REVIEWS : REVIEWS.slice(0, INITIAL_COUNT);
 
   return (
     <section
@@ -250,12 +251,10 @@ export default function ReviewsSection() {
 
         {/* Reviews Grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {REVIEWS.map((review, idx) => (
+          {visibleReviews.map((review) => (
             <article
               key={review.id}
-              className={`${
-                !showAll && idx >= INITIAL_COUNT ? "hidden" : "flex"
-              } flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#001c5c]/30 hover:shadow-md`}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#001c5c]/30 hover:shadow-md"
             >
               <div className="space-y-3.5">
                 {/* Stars & Device Name */}

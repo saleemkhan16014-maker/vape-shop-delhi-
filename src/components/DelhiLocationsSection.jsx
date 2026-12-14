@@ -1,8 +1,13 @@
 import Link from "next/link";
-import { FiMapPin, FiClock, FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import { FiMapPin, FiClock, FiArrowRight, FiCheckCircle, FiBookOpen } from "react-icons/fi";
 import { DELHI_LOCATIONS } from "@/data/locations";
+import { CATALOG_ITEMS } from "@/data/catalog";
+import { BLOG_POSTS } from "@/data/blogs";
 
 export default function DelhiLocationsSection() {
+  const popularRates = CATALOG_ITEMS.slice(0, 8);
+  const topGuides = BLOG_POSTS.slice(0, 6);
+
   return (
     <section
       id="delhi-locations"
@@ -32,7 +37,7 @@ export default function DelhiLocationsSection() {
           </p>
         </div>
 
-        {/* 18 Location Hub Cards */}
+        {/* 36 Location Hub Cards */}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {DELHI_LOCATIONS.map((loc) => (
             <Link
@@ -64,8 +69,8 @@ export default function DelhiLocationsSection() {
         </div>
 
         {/* Structured SEO Guide for "Vape Shop Delhi" */}
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 space-y-5">
-          <div className="space-y-2">
+        <article className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:p-10 space-y-8">
+          <div className="space-y-2.5">
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#001c5c]">
               Complete Guide to Buying Original Vapes at{" "}
               <span className="text-[#c20117]">Vape Shop Delhi</span>
@@ -73,11 +78,12 @@ export default function DelhiLocationsSection() {
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
               Finding a reliable <strong>vape shop in Delhi</strong> with
               authentic, fresh-batch inventory can be challenging. Vape Shop
-              Delhi solves this by operating a hyperlocal network of 18 dispatch
-              hubs covering South Delhi, Central Delhi, West Delhi, North &amp;
-              East Delhi, Gurugram, Noida, Faridabad, and Ghaziabad. Every
-              device is factory-sealed and verifiable via official manufacturer
-              scratch-QR codes before you pay.
+              Delhi solves this by operating a hyperlocal network of{" "}
+              {DELHI_LOCATIONS.length} dispatch hubs covering South Delhi,
+              Central Delhi, West Delhi, North &amp; East Delhi, Gurugram, Noida,
+              Faridabad, and Ghaziabad. Every device is factory-sealed and
+              verifiable via official manufacturer scratch-QR codes before you
+              pay via Cash on Delivery (COD) or UPI.
             </p>
           </div>
 
@@ -147,6 +153,83 @@ export default function DelhiLocationsSection() {
                 tamper-evident packaging with Cash on Delivery (COD) and instant
                 UPI support. Strictly for adult customers aged 21+.
               </p>
+            </div>
+          </div>
+
+          {/* 2026 Delhi Price Quick-Reference Table */}
+          <div className="space-y-3 border-t border-slate-100 pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-base sm:text-lg font-extrabold text-[#001c5c]">
+                Popular Vape Prices in Delhi (2026 Updated Rates)
+              </h3>
+              <Link
+                href="/vape-price-list-delhi"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#c20117] hover:text-[#001c5c] transition-colors"
+              >
+                <span>Full 40-Device Price List</span>
+                <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-[#001c5c] text-white">
+                  <tr>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">Model</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">Brand</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">Capacity / Specs</th>
+                    <th scope="col" className="px-3.5 py-2.5 font-bold">Delhi Price</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 bg-white">
+                  {popularRates.map((item) => (
+                    <tr key={item.id} className="hover:bg-slate-50/70">
+                      <td className="px-3.5 py-2.5 font-semibold text-[#001c5c]">
+                        <Link href={item.href} className="hover:text-[#c20117]">
+                          {item.name}
+                        </Link>
+                      </td>
+                      <td className="px-3.5 py-2.5 text-slate-600">{item.brand}</td>
+                      <td className="px-3.5 py-2.5 text-slate-500">{item.spec}</td>
+                      <td className="px-3.5 py-2.5 font-extrabold text-[#c20117]">
+                        ₹{item.price.toLocaleString("en-IN")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Latest Delhi Vaping Guides Cross-Links */}
+          <div className="space-y-3 border-t border-slate-100 pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-base sm:text-lg font-extrabold text-[#001c5c]">
+                <FiBookOpen className="h-4 w-4 text-[#c20117]" aria-hidden="true" />
+                <span>Delhi NCR Vaping Guides &amp; Authenticity Tips</span>
+              </h3>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#c20117] hover:text-[#001c5c] transition-colors"
+              >
+                <span>View All {BLOG_POSTS.length} Guides</span>
+                <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {topGuides.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 hover:border-[#001c5c]/40 hover:bg-white transition-all space-y-1"
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#c20117]">
+                    {post.category}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-[#001c5c] line-clamp-2">
+                    {post.title}
+                  </p>
+                </Link>
+              ))}
             </div>
           </div>
         </article>

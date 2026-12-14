@@ -1,9 +1,11 @@
+import Link from "next/link";
 import {
   FiAward,
   FiTruck,
   FiShield,
   FiZap,
   FiCheckCircle,
+  FiArrowRight,
 } from "react-icons/fi";
 
 const TRUST_FEATURES = [
@@ -54,23 +56,64 @@ export default function TrustHighlights() {
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#001c5c] leading-tight"
             >
               Vape Shop Delhi &mdash;{" "}
-              <span className="text-[#c20117]">100% Authentic Vapes</span> &amp;
-              Same-Day Delivery
+              <span className="text-[#c20117]">Best Online Vape Store</span> in
+              Delhi NCR
             </h1>
 
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-              Order genuine scratch-QR verified disposable vapes, refillable pod
-              systems, and premium nicotine salts from{" "}
+              Looking for a trusted{" "}
+              <strong className="font-semibold text-[#001c5c]">
+                vape shop in Delhi
+              </strong>
+              ? Order 100% genuine, scratch-QR verified{" "}
+              <Link
+                href="/collections/disposables"
+                className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]"
+              >
+                disposable vapes
+              </Link>
+              ,{" "}
+              <Link
+                href="/collections/pod-mod-kits"
+                className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]"
+              >
+                refillable pod systems
+              </Link>
+              , IQOS ILUMA kits, and imported nicotine salts from{" "}
               <strong className="font-semibold text-[#001c5c]">
                 Vape Shop Delhi
-              </strong>
-              . Fast same-day doorstep delivery across South Delhi, Connaught
-              Place, Dwarka, Gurugram, Noida, and all Delhi NCR sectors.
+              </strong>{" "}
+              with 45&ndash;120 minute discreet delivery, Cash on Delivery, and
+              UPI across South Delhi, Connaught Place, Dwarka, Gurugram, and
+              Noida.
             </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Link
+                href="/vape-price-list-delhi"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#c20117] px-4 py-2 text-xs font-bold text-white hover:bg-[#001c5c] transition-colors"
+              >
+                <span>2026 Delhi Price List</span>
+                <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/delhi-delivery"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-[#001c5c] hover:border-[#001c5c] transition-colors"
+              >
+                <span>36 Delhi NCR Hubs</span>
+              </Link>
+              <Link
+                href="/qr-verification-guide"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-[#001c5c] hover:border-[#001c5c] transition-colors"
+              >
+                <span>QR Authenticity Check</span>
+              </Link>
+            </div>
           </div>
 
           {/* Right Column: 2x2 Feature Cards (2-col on mobile as well) */}
           <div className="lg:col-span-6">
+            <h2 className="sr-only">Vape Shop Delhi Store Highlights</h2>
             <ul className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {TRUST_FEATURES.map((feature) => {
                 const Icon = feature.icon;
@@ -81,9 +124,9 @@ export default function TrustHighlights() {
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
+                        <h3 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
                           {feature.title}
-                        </h2>
+                        </h3>
                         <p className="mt-0.5 text-[11px] sm:text-sm text-slate-500 leading-snug">
                           {feature.description}
                         </p>

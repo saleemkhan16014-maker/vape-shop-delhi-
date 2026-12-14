@@ -189,7 +189,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* All 18 Delhi NCR Location Delivery Hubs */}
+        {/* All 36 Delhi NCR Location Delivery Hubs */}
         <nav
           aria-label="All Delhi NCR delivery hubs"
           className="border-t border-white/15 pt-7 space-y-3.5"

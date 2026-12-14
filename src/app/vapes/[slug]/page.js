@@ -109,6 +109,7 @@ export default async function VapeDetailPage({ params }) {
       url: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
       priceCurrency: "INR",
       price: item.price,
+      validFrom: "2026-01-01",
       priceValidUntil: "2027-12-31",
       itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",

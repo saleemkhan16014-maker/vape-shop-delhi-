@@ -54,8 +54,49 @@ const STEPS = [
 ];
 
 export default function QrVerificationGuidePage() {
+  const howToSchema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to Verify Original Vape QR Code in Delhi",
+    description:
+      "Four-step authenticity check for ELFBAR, IGET, Lost Mary, Uwell, and Vaporesso devices in Delhi NCR.",
+    step: STEPS.map((s, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: s.title,
+      text: s.body,
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "QR Verification Guide",
+        item: "https://www.vapeshopsindelhi.com/qr-verification-guide",
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <section aria-labelledby="qr-guide-heading" className="section-spacing bg-white">
         <div className="site-container space-y-8">
           <div className="space-y-4">

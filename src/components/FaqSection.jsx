@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-import { FiChevronDown } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 
 const FAQS = [
@@ -74,12 +70,6 @@ const faqSchema = {
 };
 
 export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState(0);
-
-  const toggleItem = (idx) => {
-    setOpenIndex((prev) => (prev === idx ? -1 : idx));
-  };
-
   return (
     <section
       id="faq"
@@ -92,7 +82,7 @@ export default function FaqSection() {
       />
 
       <div className="site-container">
-        <div className="mx-auto max-w-4xl space-y-8 sm:space-y-10">
+        <div className="mx-auto max-w-5xl space-y-8 sm:space-y-10">
           {/* Centered Header */}
           <div className="text-center space-y-3">
             <p className="text-xs font-bold uppercase tracking-widest text-[#001c5c]">
@@ -111,76 +101,26 @@ export default function FaqSection() {
             </p>
           </div>
 
-          {/* Accordion List */}
-          <div className="space-y-3">
-            {FAQS.map((item, idx) => {
-              const isOpen = openIndex === idx;
-              const panelId = `faq-panel-${item.num}`;
-              const buttonId = `faq-button-${item.num}`;
-
-              return (
-                <div
-                  key={item.num}
-                  className={`rounded-2xl border transition-colors ${
-                    isOpen
-                      ? "border-[#001c5c]/30 bg-slate-50/60 shadow-xs"
-                      : "border-slate-200 bg-white hover:border-[#001c5c]/25"
-                  }`}
-                >
-                  <h3>
-                    <button
-                      id={buttonId}
-                      type="button"
-                      onClick={() => toggleItem(idx)}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      className="flex w-full items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 text-left cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3.5 min-w-0">
-                        <span
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold transition-colors ${
-                            isOpen
-                              ? "bg-[#c20117] text-white"
-                              : "bg-[#001c5c]/8 text-[#001c5c]"
-                          }`}
-                        >
-                          {item.num}
-                        </span>
-                        <span className="text-sm sm:text-base font-bold text-[#001c5c] leading-snug">
-                          {item.question}
-                        </span>
-                      </span>
-
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all ${
-                          isOpen
-                            ? "border-[#001c5c] bg-[#001c5c] text-white rotate-180"
-                            : "border-slate-200 bg-slate-50 text-slate-600"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <FiChevronDown className="h-4 w-4" />
-                      </span>
-                    </button>
+          {/* Visible 2-Column FAQ Grid (100% indexable, zero hidden content) */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {FAQS.map((item) => (
+              <article
+                key={item.num}
+                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 sm:p-6 space-y-2.5 hover:border-[#001c5c]/30 transition-colors"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#c20117] text-xs font-extrabold text-white">
+                    {item.num}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-[#001c5c] leading-snug">
+                    {item.question}
                   </h3>
-
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className={
-                      isOpen
-                        ? "px-4 pb-5 sm:px-6 sm:pb-6 pl-[62px] sm:pl-[74px]"
-                        : "hidden"
-                    }
-                  >
-                    <p className="text-sm leading-relaxed text-slate-600">
-                      {item.answer}
-                    </p>
-                  </div>
                 </div>
-              );
-            })}
+                <p className="pl-10 text-xs sm:text-sm leading-relaxed text-slate-600">
+                  {item.answer}
+                </p>
+              </article>
+            ))}
           </div>
 
           {/* Bottom WhatsApp Support Strip */}

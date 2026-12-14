@@ -33,9 +33,9 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/delhi-delivery",
     siteName: "Vape Shop Delhi",
-    title: "Vape Shop Delhi — 18 Delhi NCR Locations & 2-Hr Express Hubs",
+    title: "Delhi NCR Vape Delivery — 36 Locations & 45-Min Express Hubs | Vape Shop Delhi",
     description:
-      "Fast 45–120 minute discreet vape delivery across 18 Delhi NCR hubs with Cash on Delivery and UPI.",
+      "Fast 45–120 minute discreet vape delivery across 36 Delhi NCR hubs with Cash on Delivery and UPI.",
     images: [
       {
         url: "/banner/banner1.png",
@@ -177,9 +177,9 @@ export default function DelhiDeliveryPage() {
               id="delhi-locations-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#001c5c] leading-tight"
             >
-              Vape Shop Delhi &mdash;{" "}
+              Delhi NCR Vape Delivery &mdash;{" "}
               <span className="text-[#c20117]">
-                Store Locations &amp; Express Hubs
+                36 Locations &amp; Express Hubs
               </span>
             </h1>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
@@ -192,7 +192,7 @@ export default function DelhiDeliveryPage() {
         </div>
       </section>
 
-      {/* 18 Delhi NCR Hub Cards */}
+      {/* 36 Delhi NCR Hub Cards */}
       <section
         aria-label="Active Delhi NCR Delivery Hubs"
         className="section-spacing bg-white border-t border-slate-100"

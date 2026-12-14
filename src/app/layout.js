@@ -35,7 +35,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.vapeshopsindelhi.com",
+    url: "https://www.vapeshopsindelhi.com/",
     siteName: "Vape Shop Delhi",
     title: "Vape Shop Delhi — Original Vapes & Same-Day Delivery in Delhi NCR",
     description:
@@ -89,8 +89,17 @@ const structuredData = {
         "https://www.vapeshopsindelhi.com/banner/banner1.png",
       ],
       telephone: "+91-74045-63603",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+91-74045-63603",
+        contactType: "customer service",
+        areaServed: "IN",
+        availableLanguage: ["English", "Hindi"],
+      },
       description:
         "Vape Shop Delhi — Delhi NCR's #1 online vape store offering 100% original disposable vapes, refillable pod systems, heated devices, and nicotine salts with 2-hour same-day delivery.",
+      // NOTE for GMB (Google Business Profile): Once you verify a physical shop/office address on Google Business Profile,
+      // add streetAddress here, add geo: { "@type": "GeoCoordinates", latitude, longitude }, and add your Google Maps URL to sameAs.
       address: {
         "@type": "PostalAddress",
         addressLocality: "New Delhi",
@@ -111,11 +120,6 @@ const structuredData = {
         ],
         opens: "10:00",
         closes: "23:30",
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "5.0",
-        reviewCount: "20",
       },
       areaServed: [
         "Delhi",
