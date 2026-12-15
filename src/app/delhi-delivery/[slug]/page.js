@@ -11,7 +11,11 @@ import {
   FiArrowLeft,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { DELHI_LOCATIONS, getLocationBySlug } from "@/data/locations";
+import {
+  DELHI_LOCATIONS,
+  getLocationBySlug,
+  getLocationRegion,
+} from "@/data/locations";
 import { CATALOG_ITEMS } from "@/data/catalog";
 
 export function generateStaticParams() {
@@ -59,6 +63,18 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function getLocationFeaturedProducts(slug) {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = (hash * 31 + slug.charCodeAt(i)) % CATALOG_ITEMS.length;
+  }
+  const rotated = [
+    ...CATALOG_ITEMS.slice(hash),
+    ...CATALOG_ITEMS.slice(0, hash),
+  ];
+  return rotated.slice(0, 8);
+}
+
 export default async function LocationDetailPage({ params }) {
   const { slug } = await params;
   const location = getLocationBySlug(slug);
@@ -67,7 +83,8 @@ export default async function LocationDetailPage({ params }) {
     notFound();
   }
 
-  const featuredProducts = CATALOG_ITEMS.slice(0, 8);
+  const addressRegion = getLocationRegion(location.slug);
+  const featuredProducts = getLocationFeaturedProducts(location.slug);
   const nearbyLocations = (location.nearbySlugs || [])
     .map((s) => getLocationBySlug(s))
     .filter(Boolean);
@@ -75,22 +92,26 @@ export default async function LocationDetailPage({ params }) {
   const localFaqs = [
     {
       question: `How fast is vape delivery in ${location.shortName}?`,
-      answer: `Vape Shop Delhi dispatches orders from our ${location.hub} with an estimated delivery window of ${location.time} across ${location.areas}.`,
+      answer: `Vape Shop Delhi dispatches orders from our ${location.hub} with an estimated delivery window of ${location.time} across ${location.areas} (pincodes ${location.pincodes.join(", ")}).`,
     },
     {
-      question: `Which pincodes do you cover in ${location.shortName}?`,
-      answer: `Our express riders actively cover ${location.pincodes.join(", ")} and surrounding sectors near ${location.landmarks}. Message us on WhatsApp to confirm any nearby pincode.`,
+      question: `Which landmarks and pincodes do you cover in ${location.shortName}?`,
+      answer: `Our express riders actively cover ${location.pincodes.join(", ")} and surrounding blocks near ${location.landmarks}. Message us on WhatsApp to confirm any nearby sector or lane.`,
     },
     {
-      question: `Are vapes delivered in ${location.shortName} original and discreetly packed?`,
-      answer: `Yes. Every Elfbar, IGET, Lost Mary, IQOS, and Uwell device includes an official scratch-QR seal and arrives in plain, unbranded packaging with Cash on Delivery and UPI options.`,
+      question: `Can I verify the QR code before paying in ${location.shortName}?`,
+      answer: `Yes. Every ELFBAR, IGET, Lost Mary, IQOS, and Uwell device delivered to ${location.shortName} includes an official scratch-QR seal and arrives in plain, unbranded packaging with Cash on Delivery and UPI options.`,
+    },
+    {
+      question: `What are the delivery hours for Vape Shop ${location.shortName}?`,
+      answer: `Same-day express dispatch from ${location.hub} runs daily from 10:00 AM to 11:30 PM, including Sundays and holidays.`,
     },
   ];
 
   const locationSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: `Vape Shop Delhi — ${location.name} Express Delivery`,
+    name: `Vape Shop in ${location.shortName} — Vape Shop Delhi Express Delivery`,
     serviceType: "Same-Day Vape & Pod Delivery",
     provider: {
       "@type": "Store",
@@ -105,7 +126,7 @@ export default async function LocationDetailPage({ params }) {
       address: {
         "@type": "PostalAddress",
         addressLocality: location.shortName,
-        addressRegion: "DL",
+        addressRegion,
         postalCode: location.pincodes[0],
         addressCountry: "IN",
       },
@@ -205,7 +226,7 @@ export default async function LocationDetailPage({ params }) {
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#001c5c] hover:text-[#c20117] transition-colors"
           >
             <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>All 36 Delhi NCR Delivery Hubs</span>
+            <span>All {DELHI_LOCATIONS.length} Delhi NCR Delivery Hubs</span>
           </Link>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
@@ -231,6 +252,8 @@ export default async function LocationDetailPage({ params }) {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={waUrl}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={`Hi Vape Shop Delhi, I want same-day delivery in ${location.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#c20117] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#001c5c] transition-colors"
@@ -331,7 +354,7 @@ export default async function LocationDetailPage({ params }) {
               href="/vapes"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#001c5c] hover:text-[#c20117] transition-colors"
             >
-              <span>View All 40 Devices</span>
+              <span>View All {CATALOG_ITEMS.length} Devices</span>
               <FiArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -365,6 +388,48 @@ export default async function LocationDetailPage({ params }) {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Local Guide & Area Coverage Details */}
+      <section
+        aria-labelledby="local-guide-heading"
+        className="section-spacing bg-slate-50/70 border-b border-slate-100"
+      >
+        <div className="site-container">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+            <h2
+              id="local-guide-heading"
+              className="text-xl sm:text-2xl font-extrabold text-[#001c5c]"
+            >
+              Online Vape Delivery in{" "}
+              <span className="text-[#c20117]">{location.shortName}</span> by{" "}
+              <Link href="/" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                Vape Shop Delhi
+              </Link>
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Searching for a reliable <strong>vape shop in {location.shortName}</strong> or{" "}
+              <strong>vape shop Delhi</strong> with same-day dispatch? Our{" "}
+              <strong>{location.hub}</strong> covers {location.areas} across pincodes{" "}
+              {location.pincodes.join(", ")} near {location.landmarks}. Every order is delivered
+              in {location.time} with plain, unbranded packaging, Cash on Delivery, and UPI
+              after you verify the official manufacturer scratch-QR code.
+            </p>
+            <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#001c5c]">
+              <Link href="/vape-price-list-delhi" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                2026 Delhi Vape Price List
+              </Link>
+              <span aria-hidden="true">&bull;</span>
+              <Link href="/qr-verification-guide" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                QR Authenticity Verification Guide
+              </Link>
+              <span aria-hidden="true">&bull;</span>
+              <Link href="/delhi-delivery" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                All {DELHI_LOCATIONS.length} Delhi NCR Hubs
+              </Link>
+            </div>
           </div>
         </div>
       </section>

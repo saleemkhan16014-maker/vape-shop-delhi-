@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const item = CATALOG_ITEMS.find((p) => p.slug === slug);
   if (!item) return { title: "Device Not Found" };
-  const pageTitle = `${item.name} Price in Delhi (₹${item.price.toLocaleString("en-IN")}) — 2-Hr Delivery`;
+  const pageTitle = `${item.name} Price in Delhi (₹${item.price.toLocaleString("en-IN")})`;
   const pageDesc = `Buy original ${item.name} in Delhi NCR for ₹${item.price.toLocaleString("en-IN")} (${item.discount}). ${item.description} Discreet 45–120 min doorstep delivery with COD & UPI.`;
   const imageUrl = `https://www.vapeshopsindelhi.com${encodeURI(item.image)}`;
 
@@ -66,16 +66,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function getProductReviewStats(id) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = (hash * 31 + id.charCodeAt(i)) % 1000;
-  }
-  const reviewCount = 18 + (hash % 47);
-  const ratingValue = hash % 3 === 0 ? "5.0" : hash % 3 === 1 ? "4.9" : "4.8";
-  return { ratingValue, reviewCount };
-}
-
 export default async function VapeDetailPage({ params }) {
   const { slug } = await params;
   const item = CATALOG_ITEMS.find((p) => p.slug === slug);
@@ -85,7 +75,6 @@ export default async function VapeDetailPage({ params }) {
   }
 
   const savings = item.mrp - item.price;
-  const { ratingValue, reviewCount } = getProductReviewStats(item.id);
   const relatedItems = CATALOG_ITEMS.filter((p) => p.slug !== item.slug).slice(
     0,
     4
@@ -154,11 +143,6 @@ export default async function VapeDetailPage({ params }) {
         returnMethod: "https://schema.org/ReturnByMail",
         returnFees: "https://schema.org/FreeReturn",
       },
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount: String(reviewCount),
     },
   };
 

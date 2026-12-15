@@ -37,9 +37,9 @@ export default function DelhiLocationsSection() {
           </p>
         </div>
 
-        {/* 36 Location Hub Cards */}
+        {/* Top 12 Location Hub Cards */}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {DELHI_LOCATIONS.map((loc) => (
+          {DELHI_LOCATIONS.slice(0, 12).map((loc) => (
             <Link
               key={loc.slug}
               href={`/delhi-delivery/${loc.slug}`}
@@ -66,6 +66,32 @@ export default function DelhiLocationsSection() {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* All Remaining Delhi NCR Area Hubs Directory (Internal Link Equity) */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm sm:text-base font-extrabold text-[#001c5c]">
+              More Delhi NCR Express Delivery Areas ({DELHI_LOCATIONS.length - 12}+ Neighborhoods)
+            </h3>
+            <Link
+              href="/delhi-delivery"
+              className="text-xs font-bold text-[#c20117] hover:underline"
+            >
+              View All {DELHI_LOCATIONS.length} Hubs &rarr;
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {DELHI_LOCATIONS.slice(12).map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/delhi-delivery/${loc.slug}`}
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:bg-[#c20117]/5 hover:text-[#c20117] transition-colors"
+              >
+                Vape Shop {loc.shortName}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Structured SEO Guide for "Vape Shop Delhi" */}

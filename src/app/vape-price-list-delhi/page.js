@@ -153,6 +153,8 @@ export default function VapePriceListPage() {
             </div>
             <a
               href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20please%20share%20live%20stock%20availability"
+              data-whatsapp-link=""
+              data-whatsapp-text="Hi Vape Shop Delhi, please share live stock availability"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#c20117] px-6 py-3 text-sm font-semibold text-white hover:bg-[#001c5c] transition-colors"

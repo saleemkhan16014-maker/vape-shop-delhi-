@@ -234,6 +234,8 @@ export default async function CollectionPage({ params }) {
                     </div>
                     <a
                       href={`https://wa.me/917404563603?text=${waText}`}
+                      data-whatsapp-link=""
+                      data-whatsapp-text={`Hi Vape Shop Delhi, I want to order ${item.name} (₹${item.price.toLocaleString("en-IN")})`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#001c5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#c20117] transition-colors"

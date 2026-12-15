@@ -5,7 +5,7 @@ import { COLLECTIONS } from "@/data/collections";
 import { BRANDS } from "@/data/brands";
 
 const BASE_URL = "https://www.vapeshopsindelhi.com";
-const SITE_LAST_MODIFIED = new Date("2026-12-14T12:00:00+05:30");
+const SITE_LAST_MODIFIED = new Date("2026-12-15T11:00:00+05:30");
 
 function parseBlogDate(dateStr) {
   const parsed = new Date(dateStr);

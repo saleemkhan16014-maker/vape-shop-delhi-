@@ -117,17 +117,20 @@ export default function Navbar() {
     searchResults.locations.length > 0 ||
     searchResults.blogs.length > 0;
 
-  const buildCartWhatsAppUrl = () => {
+  const buildCartWhatsAppText = () => {
     const lines = cart.map(
       (item, idx) =>
         `${idx + 1}. ${item.name} x${item.quantity} (₹${(
           item.price * item.quantity
         ).toLocaleString("en-IN")})`
     );
-    const text = `Hi Vape Shop Delhi, I want to order:\n${lines.join(
+    return `Hi Vape Shop Delhi, I want to order:\n${lines.join(
       "\n"
     )}\n\nEstimated Total: ₹${cartSubtotal.toLocaleString("en-IN")}`;
-    return `https://wa.me/917404563603?text=${encodeURIComponent(text)}`;
+  };
+
+  const buildCartWhatsAppUrl = () => {
+    return `https://wa.me/917404563603?text=${encodeURIComponent(buildCartWhatsAppText())}`;
   };
 
   return (
@@ -248,6 +251,8 @@ export default function Navbar() {
               {/* Mobile WhatsApp Icon CTA */}
               <a
                 href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20want%20to%20order"
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi Vape Shop Delhi, I want to order"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Order on WhatsApp"
@@ -259,6 +264,8 @@ export default function Navbar() {
               {/* Desktop WhatsApp Order CTA */}
               <a
                 href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20want%20to%20order"
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi Vape Shop Delhi, I want to order"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#001c5c] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#c20117] transition-colors"
@@ -505,6 +512,8 @@ export default function Navbar() {
               <div className="pt-3 border-t border-slate-100">
                 <a
                   href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20want%20to%20order"
+                  data-whatsapp-link=""
+                  data-whatsapp-text="Hi Vape Shop Delhi, I want to order"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-[#001c5c] px-5 py-3 text-sm font-semibold text-white hover:bg-[#c20117] transition-colors"
@@ -740,6 +749,8 @@ export default function Navbar() {
                 <div className="flex items-center gap-2.5">
                   <a
                     href={buildCartWhatsAppUrl()}
+                    data-whatsapp-link=""
+                    data-whatsapp-text={buildCartWhatsAppText()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#c20117] px-5 py-3 text-sm font-semibold text-white hover:bg-[#001c5c] transition-colors"

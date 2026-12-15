@@ -333,6 +333,8 @@ export default function ReviewsSection() {
 
           <a
             href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20want%20to%20order"
+            data-whatsapp-link=""
+            data-whatsapp-text="Hi Vape Shop Delhi, I want to order"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#001c5c] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#c20117] transition-colors"

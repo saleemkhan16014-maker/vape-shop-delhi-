@@ -157,6 +157,8 @@ export default async function BrandDetailPage({ params }) {
                   href={`https://wa.me/917404563603?text=${encodeURIComponent(
                     `Hi Vape Shop Delhi, I want to order original ${brand.brandName} in Delhi NCR`
                   )}`}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={`Hi Vape Shop Delhi, I want to order original ${brand.brandName} in Delhi NCR`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-[#c20117] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#001c5c] transition-colors"
@@ -234,6 +236,8 @@ export default async function BrandDetailPage({ params }) {
                     </div>
                     <a
                       href={`https://wa.me/917404563603?text=${waText}`}
+                      data-whatsapp-link=""
+                      data-whatsapp-text={`Hi Vape Shop Delhi, I want to order ${item.name} (₹${item.price.toLocaleString("en-IN")})`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#001c5c] px-3 py-2 text-xs font-bold text-white hover:bg-[#c20117] transition-colors"

@@ -447,4 +447,132 @@ export const BLOG_POSTS = [
     summaryAdvice:
       "Browse our ELFBAR Delhi brand page to compare Ice King 40K, Raya D3 Pro, and Sobo 40K prices.",
   },
+  {
+    slug: "vape-cash-on-delivery-delhi-ncr-guide",
+    title: "Vape Cash on Delivery (COD) in Delhi NCR — How 2-Hr Discreet Delivery Works",
+    excerpt:
+      "Order 100% original vapes in Delhi with Cash on Delivery (COD) or UPI at your doorstep. Learn how our 45–120 min discreet plain-box dispatch and QR check work.",
+    date: "02 December 2026",
+    readTime: "4 min read",
+    category: "Delhi Delivery",
+    author: "VSD Dispatch Desk",
+    introQuote:
+      "Most Delhi buyers prefer inspecting the sealed box and scratch-QR code before paying. Here is how Vape Shop Delhi's Cash on Delivery (COD) and instant UPI handoff works across 57 NCR hubs.",
+    sections: [
+      {
+        heading: "1. Zero Prepayment Risk with Doorstep COD & UPI",
+        body: "When you confirm your order on WhatsApp with your Delhi NCR pincode, our nearest rider hub dispatches your sealed device within 45–120 minutes. You can pay via Cash on Delivery or scan UPI right at your doorstep.",
+      },
+      {
+        heading: "2. Plain, Unbranded Tamper-Sealed Packaging",
+        body: "Every shipment arrives in a plain, unmarked outer box with no store name or product description on the label—ideal for apartment gates, offices, and hotel receptions across Delhi.",
+      },
+      {
+        heading: "3. Verify the Scratch-QR Code Before Paying",
+        body: "Check the outer factory shrink-wrap and official brand holographic sticker before completing payment. All orders strictly require 21+ age verification.",
+      },
+    ],
+    summaryAdvice:
+      "Check your neighborhood hub on our Delhi NCR Locations page to get 45–120 min COD delivery today.",
+  },
+  {
+    slug: "vape-delivery-near-delhi-metro-stations",
+    title: "Vape Delivery Near Delhi Metro Stations (Yellow, Blue, Red & Violet Line)",
+    excerpt:
+      "Need fast vape delivery near Rajiv Chowk, Hauz Khas, Kashmere Gate, Rajouri Garden, or Noida Sector 18 Metro? See our 45-min Delhi Metro corridor dispatch coverage.",
+    date: "06 December 2026",
+    readTime: "5 min read",
+    category: "Delhi Delivery",
+    author: "VSD Dispatch Desk",
+    introQuote:
+      "Our 57 hyperlocal hubs are positioned along Delhi's major Metro corridors so riders beat traffic and reach you in 45–90 minutes.",
+    sections: [
+      {
+        heading: "Yellow & Violet Line (Central & South Delhi)",
+        body: "Fast 45–75 minute dispatch near Rajiv Chowk, Patel Chowk, AIIMS, Green Park, Hauz Khas, Saket, Chattarpur, Nehru Place, Kalkaji Mandir, and Jasola Apollo Metro stations.",
+      },
+      {
+        heading: "Blue Line (West Delhi, Patel Nagar & Noida)",
+        body: "Express courier coverage around Rajendra Place, Kirti Nagar, Moti Nagar, Rajouri Garden, Tilak Nagar, Janakpuri West, Dwarka Sector 12, Laxmi Nagar, Preet Vihar, and Noida Sector 18.",
+      },
+      {
+        heading: "Red & Pink Line (North & East Delhi)",
+        body: "Dedicated same-day riders serving Pitampura, Rohini West, Shalimar Bagh, Ashok Vihar, Keshav Puram, Shahdara, and Dilshad Garden.",
+      },
+    ],
+    summaryAdvice:
+      "Share your nearest Delhi Metro station or pincode on WhatsApp for instant rider dispatch.",
+  },
+  {
+    slug: "east-delhi-vape-shop-shahdara-laxmi-nagar-mayur-vihar",
+    title: "East Delhi Vape Shop & Express Delivery: Shahdara, Laxmi Nagar & Mayur Vihar",
+    excerpt:
+      "Complete guide to buying 100% original ELFBAR, IGET, Lost Mary & pod kits in East Delhi—covering Shahdara, Dilshad Garden, Vivek Vihar, Patparganj, Krishna Nagar & Mayur Vihar.",
+    date: "09 December 2026",
+    readTime: "5 min read",
+    category: "Delhi Delivery",
+    author: "VSD Editorial Team",
+    introQuote:
+      "East Delhi residents no longer need to cross the Yamuna or wait 2 days for online vape couriers. Vape Shop Delhi operates dedicated East Delhi hubs for 60–90 minute delivery.",
+    sections: [
+      {
+        heading: "East Delhi Areas & Pincodes Covered",
+        body: "We deliver daily across Mayur Vihar Phase 1–3 (110091), Patparganj & IP Extension (110092), Laxmi Nagar & Nirman Vihar (110092), Preet Vihar & Karkardooma (110092), Krishna Nagar & Geeta Colony (110051), Vivek Vihar & Anand Vihar (110095), and Shahdara & Dilshad Garden (110032, 110095).",
+      },
+      {
+        heading: "Top Ordered Devices in East Delhi",
+        body: "ELFBAR Ice King 40K, IGET Moon K5000, Lost Mary MT35000, and Uwell Caliburn G3 kits are our fastest-moving items across IP Extension and Preet Vihar with COD and UPI.",
+      },
+    ],
+    summaryAdvice:
+      "Explore our Shahdara, Vivek Vihar, Patparganj, and Mayur Vihar hub pages for direct WhatsApp ordering.",
+  },
+  {
+    slug: "west-delhi-vape-shop-rajouri-tilak-nagar-janakpuri-dwarka",
+    title: "West Delhi Vape Delivery: Rajouri Garden, Tilak Nagar, Janakpuri & Dwarka",
+    excerpt:
+      "Looking for an authentic vape shop in West Delhi? Get 45–90 min discreet delivery across Rajouri Garden, Punjabi Bagh, Kirti Nagar, Tilak Nagar, Vikaspuri, Janakpuri & Dwarka.",
+    date: "11 December 2026",
+    readTime: "5 min read",
+    category: "Delhi Delivery",
+    author: "VSD Editorial Team",
+    introQuote:
+      "From Punjabi Bagh Club Road to Dwarka Sector 21 and Aerocity, our West & South-West Delhi hubs ensure factory-sealed vapes reach you the same day.",
+    sections: [
+      {
+        heading: "West & South-West Delhi Hub Network",
+        body: "Our local dispatch lines cover Rajouri Garden (110027), Punjabi Bagh (110026), Kirti Nagar & Moti Nagar (110015), Paschim Vihar (110063), Tilak Nagar & Subhash Nagar (110018), Vikaspuri & Uttam Nagar (110059), Janakpuri (110058), Dwarka (110075, 110078), and Palam/Aerocity (110037, 110045).",
+      },
+      {
+        heading: "100% QR-Verified Stock with Discreet Handoff",
+        body: "Every unit ships in plain packaging with intact manufacturer hologram stickers so West Delhi buyers can verify authenticity before paying via Cash on Delivery or UPI.",
+      },
+    ],
+    summaryAdvice:
+      "Open your nearest West Delhi hub page on Vape Shop Delhi to check live delivery ETA.",
+  },
+  {
+    slug: "north-delhi-vape-delivery-rohini-pitampura-ashok-vihar",
+    title: "North Delhi Vape Shop: Rohini, Pitampura, Ashok Vihar & Mukherjee Nagar",
+    excerpt:
+      "Fast 45–90 minute same-day vape delivery across North & North-West Delhi including Rohini, Prashant Vihar, Pitampura, Shalimar Bagh, Ashok Vihar, Model Town & Mukherjee Nagar.",
+    date: "13 December 2026",
+    readTime: "5 min read",
+    category: "Delhi Delivery",
+    author: "VSD Editorial Team",
+    introQuote:
+      "North and North-West Delhi buyers can now order genuine ELFBAR, IGET, IQOS, and Uwell pod systems with express doorstep delivery from 10:00 AM to 11:30 PM.",
+    sections: [
+      {
+        heading: "Complete North & North-West Delhi Coverage",
+        body: "Active rider lines serve Rohini Sectors 7–16 & Prashant Vihar (110085), Pitampura & NSP (110034), Shalimar Bagh & Azadpur (110088), Ashok Vihar & Keshav Puram (110052), Model Town & GTB Nagar (110009), Mukherjee Nagar & Hudson Lane (110009), and Kamla Nagar & Civil Lines (110007, 110054).",
+      },
+      {
+        heading: "Strict 21+ Verification & Authentic Stock",
+        body: "All orders require 21+ adult age verification at delivery and include official brand scratch-QR codes for instant verification.",
+      },
+    ],
+    summaryAdvice:
+      "Select your North Delhi neighborhood hub on our Delhi Delivery page for same-day dispatch.",
+  },
 ];

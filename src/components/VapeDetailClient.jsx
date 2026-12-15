@@ -33,11 +33,10 @@ export default function VapeDetailClient({ item }) {
     }
   };
 
-  const waUrl = `https://wa.me/917404563603?text=${encodeURIComponent(
-    `Hi Vape Shop Delhi, I want to order ${quantity}x ${item.name} (${selectedFlavor}) - Total ₹${total.toLocaleString(
-      "en-IN"
-    )}`
+  const waText = `Hi Vape Shop Delhi, I want to order ${quantity}x ${item.name} (${selectedFlavor}) - Total ₹${total.toLocaleString(
+    "en-IN"
   )}`;
+  const waUrl = `https://wa.me/917404563603?text=${encodeURIComponent(waText)}`;
 
   return (
     <div className="space-y-5">
@@ -119,6 +118,8 @@ export default function VapeDetailClient({ item }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <a
           href={waUrl}
+          data-whatsapp-link=""
+          data-whatsapp-text={waText}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#001c5c] px-6 py-3.5 text-sm font-bold text-white shadow-xs hover:bg-[#c20117] transition-colors"

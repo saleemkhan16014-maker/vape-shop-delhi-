@@ -15,9 +15,9 @@ export const metadata = {
   alternates: {
     canonical: "/delhi-delivery",
   },
-  title: "Delhi Delivery — 36 Store Locations & 45-Min Express Hubs",
+  title: `Delhi Delivery — ${DELHI_LOCATIONS.length} Store Locations & 45-Min Express Hubs`,
   description:
-    "Same-day 45 to 120 minute vape delivery across 36 active hubs in Delhi NCR including South Delhi, Hauz Khas, CP, Saket, GK, Dwarka, Gurugram, Noida & Rohini.",
+    `Same-day 45 to 120 minute vape delivery across ${DELHI_LOCATIONS.length} active hubs in Delhi NCR including South Delhi, Hauz Khas, CP, Saket, GK, Dwarka, East Delhi, North Delhi, West Delhi, Gurugram & Noida.`,
   keywords: [
     "vape delivery delhi",
     "same day vape delivery delhi ncr",
@@ -33,9 +33,9 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/delhi-delivery",
     siteName: "Vape Shop Delhi",
-    title: "Delhi NCR Vape Delivery — 36 Locations & 45-Min Express Hubs | Vape Shop Delhi",
+    title: `Delhi NCR Vape Delivery — ${DELHI_LOCATIONS.length} Locations & Express Hubs | Vape Shop Delhi`,
     description:
-      "Fast 45–120 minute discreet vape delivery across 36 Delhi NCR hubs with Cash on Delivery and UPI.",
+      `Fast 45–120 minute discreet vape delivery across ${DELHI_LOCATIONS.length} Delhi NCR hubs with Cash on Delivery and UPI.`,
     images: [
       {
         url: "/banner/banner1.png",
@@ -179,7 +179,7 @@ export default function DelhiDeliveryPage() {
             >
               Delhi NCR Vape Delivery &mdash;{" "}
               <span className="text-[#c20117]">
-                36 Locations &amp; Express Hubs
+                {DELHI_LOCATIONS.length} Locations &amp; Express Hubs
               </span>
             </h1>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600">
@@ -281,6 +281,8 @@ export default function DelhiDeliveryPage() {
                     </Link>
                     <a
                       href={waUrl}
+                      data-whatsapp-link=""
+                      data-whatsapp-text={`Hi Vape Shop Delhi, I want same-day delivery in ${hub.name}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Order on WhatsApp for ${hub.name}`}
@@ -331,6 +333,62 @@ export default function DelhiDeliveryPage() {
                 );
               })}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Delhi NCR Pincode & Metro Station Coverage Directory */}
+      <section
+        aria-labelledby="pincode-directory-heading"
+        className="section-spacing bg-white border-t border-slate-100"
+      >
+        <div className="site-container space-y-6">
+          <div className="max-w-3xl space-y-2">
+            <h2
+              id="pincode-directory-heading"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#001c5c]"
+            >
+              Delhi NCR Pincode &amp;{" "}
+              <span className="text-[#c20117]">Metro Corridor Coverage</span>
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              Find your exact Delhi NCR pincode or nearest Metro landmark below to open
+              your local Vape Shop Delhi dispatch hub.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200 text-[#001c5c]">
+                <tr>
+                  <th className="px-4 py-3 font-extrabold">Area / Hub</th>
+                  <th className="px-4 py-3 font-extrabold">Active Pincodes</th>
+                  <th className="px-4 py-3 font-extrabold">Key Landmarks &amp; Metro</th>
+                  <th className="px-4 py-3 font-extrabold">ETA</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {DELHI_LOCATIONS.map((loc) => (
+                  <tr key={loc.slug} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="px-4 py-3 font-bold text-[#001c5c]">
+                      <Link
+                        href={`/delhi-delivery/${loc.slug}`}
+                        className="hover:text-[#c20117] underline decoration-[#c20117]/30"
+                      >
+                        Vape Shop {loc.shortName}
+                      </Link>
+                    </td>
+                    <td className="px-4 py-3 font-medium text-slate-700">
+                      {loc.pincodes.join(", ")}
+                    </td>
+                    <td className="px-4 py-3 text-slate-600">{loc.landmarks}</td>
+                    <td className="px-4 py-3 font-semibold text-[#c20117] whitespace-nowrap">
+                      {loc.time}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

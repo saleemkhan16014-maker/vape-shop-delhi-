@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import { StoreProvider } from "@/context/StoreContext";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Navbar from "@/components/Navbar";
@@ -125,6 +126,10 @@ const structuredData = {
         "Delhi",
         "New Delhi",
         "South Delhi",
+        "East Delhi",
+        "West Delhi",
+        "North Delhi",
+        "Central Delhi",
         "Connaught Place",
         "Greater Kailash",
         "Dwarka",
@@ -134,6 +139,11 @@ const structuredData = {
         "Karol Bagh",
         "Rohini",
         "Mayur Vihar",
+        "Shahdara",
+        "Tilak Nagar",
+        "Janakpuri",
+        "Kalkaji",
+        "Aerocity",
         "Gurugram",
         "Noida",
         "Faridabad",
@@ -171,6 +181,11 @@ export default function RootLayout({ children }) {
           <Footer />
           <FloatingWhatsApp />
         </StoreProvider>
+        <Script
+          src="https://analog-mediumvioletred-starling-21.hostingersite.com/embed.js"
+          data-site="vape-shop-delhi-khan-bhi2"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

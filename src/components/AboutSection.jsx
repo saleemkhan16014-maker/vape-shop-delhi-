@@ -81,6 +81,8 @@ export default function AboutSection() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20would%20like%20to%20know%20more"
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi Vape Shop Delhi, I would like to know more"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#001c5c] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#c20117] transition-colors"

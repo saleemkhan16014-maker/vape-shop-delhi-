@@ -8,7 +8,7 @@ export const metadata = {
   },
   title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips",
   description:
-    "Explore 18 expert vaping guides from Vape Shop Delhi: best disposable vapes in Delhi, QR authenticity checks, pod kit comparisons, nic salts, and same-day Delhi NCR delivery.",
+    `Explore ${BLOG_POSTS.length} expert vaping guides from Vape Shop Delhi: best disposable vapes in Delhi, QR authenticity checks, pod kit comparisons, nic salts, and same-day Delhi NCR delivery.`,
   keywords: [
     "vape blog delhi",
     "best disposable vape in delhi",
@@ -23,7 +23,7 @@ export const metadata = {
     siteName: "Vape Shop Delhi",
     title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips | Vape Shop Delhi",
     description:
-      "18 expert guides from Vape Shop Delhi on best disposable vapes, QR verification, pod systems & 45-min Delhi NCR delivery.",
+      `${BLOG_POSTS.length} expert guides from Vape Shop Delhi on best disposable vapes, QR verification, pod systems & 45-min Delhi NCR delivery.`,
     images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "Vape Shop Delhi Blog" }],
   },
 };

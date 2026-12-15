@@ -93,11 +93,13 @@ export default function Footer() {
                 />
                 <a
                   href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20want%20to%20order"
+                  data-whatsapp-link=""
+                  data-whatsapp-text="Hi Vape Shop Delhi, I want to order"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-white hover:text-[#ff8a95] transition-colors"
                 >
-                  WhatsApp: +91 74045 63603 (Chat &amp; Order)
+                  WhatsApp: <span data-phone="">+91 74045 63603</span> (Chat &amp; Order)
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
@@ -178,6 +180,8 @@ export default function Footer() {
             <div className="pt-1">
               <a
                 href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20need%20live%20support"
+                data-whatsapp-link=""
+                data-whatsapp-text="Hi Vape Shop Delhi, I need live support"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#ff8a95] hover:text-white transition-colors"

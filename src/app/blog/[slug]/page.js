@@ -235,6 +235,8 @@ export default async function BlogDetailPage({ params }) {
                   href={`https://wa.me/917404563603?text=${encodeURIComponent(
                     `Hi Vape Shop Delhi, I read "${post.title}" and want to order.`
                   )}`}
+                  data-whatsapp-link=""
+                  data-whatsapp-text={`Hi Vape Shop Delhi, I read "${post.title}" and want to order.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c20117] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#001c5c] transition-colors"

@@ -131,6 +131,8 @@ export default function FaqSection() {
             </p>
             <a
               href="https://wa.me/917404563603?text=Hi%20Vape%20Shop%20Delhi%2C%20I%20have%20a%20question"
+              data-whatsapp-link=""
+              data-whatsapp-text="Hi Vape Shop Delhi, I have a question"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#c20117] px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-[#001c5c] transition-colors"

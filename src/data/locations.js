@@ -913,7 +913,548 @@ export const DELHI_LOCATIONS = [
       "Our NH-24 / Electronic City rider line serves Sector 62 IT campuses and Sector 74–79 residential societies with plain, tamper-proof packaging.",
     nearbySlugs: ["noida", "noida-sector-18", "indirapuram", "ghaziabad"],
   },
+  {
+    id: "shahdara",
+    slug: "shahdara",
+    name: "Shahdara & Dilshad Garden",
+    shortName: "Shahdara",
+    time: "60–90 Minutes",
+    hub: "Shahdara & Dilshad Garden Metro Dispatch Line",
+    pincodes: ["110032", "110095", "110093"],
+    areas: "Shahdara, Dilshad Garden, Jhilmil Colony, Mansarovar Park, GTB Enclave, Babarpur",
+    landmarks: "Shahdara Metro, Dilshad Garden Metro, Cross River Mall, GTB Hospital",
+    seoTitle: "Vape Shop in Shahdara & Dilshad Garden Delhi — 60-Min Delivery",
+    seoDescription:
+      "Order 100% original ELFBAR, IGET, Lost Mary & pod kits in Shahdara & Dilshad Garden, East Delhi. Fast 60–90 min discreet COD & UPI delivery from Vape Shop Delhi.",
+    keywords: [
+      "vape shop shahdara",
+      "vape shop dilshad garden",
+      "vape delivery east delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Dedicated East & North-East Delhi express delivery across Shahdara, Dilshad Garden, and GTB Enclave with scratch-QR verified stock.",
+    localGuide:
+      "Customers in Shahdara, Dilshad Garden, and Jhilmil no longer need to wait days for online vape couriers. Our Red Line metro corridor rider hub dispatches factory-sealed disposables and nic salts in plain boxes with COD and UPI.",
+    nearbySlugs: ["vivek-vihar", "krishna-nagar", "preet-vihar", "civil-lines"],
+  },
+  {
+    id: "vivek-vihar",
+    slug: "vivek-vihar",
+    name: "Vivek Vihar & Anand Vihar",
+    shortName: "Vivek Vihar",
+    time: "60–90 Minutes",
+    hub: "Anand Vihar ISBT & Vivek Vihar Hub",
+    pincodes: ["110092", "110095", "110032"],
+    areas: "Vivek Vihar Phase 1–2, Anand Vihar, Surajmal Vihar, Yojana Vihar, Hargobind Enclave",
+    landmarks: "Anand Vihar Metro & ISBT, Cross River Mall, Yamuna Sports Complex",
+    seoTitle: "Vape Shop in Vivek Vihar & Anand Vihar Delhi — Express COD",
+    seoDescription:
+      "Looking for a vape shop in Vivek Vihar or Anand Vihar? Get 100% QR-verified ELFBAR, IGET & Caliburn pods delivered in 60–90 mins with discreet COD & UPI.",
+    keywords: [
+      "vape shop vivek vihar",
+      "vape shop anand vihar",
+      "vape delivery surajmal vihar",
+      "vape shop delhi",
+    ],
+    description:
+      "Same-day doorstep vape delivery across Vivek Vihar, Anand Vihar, and Surajmal Vihar with live WhatsApp stock confirmation.",
+    localGuide:
+      "Positioned near Anand Vihar ISBT and Yamuna Sports Complex, our East Delhi dispatch line delivers original high-puff disposables, IQOS, and Uwell replacement coils across Vivek Vihar and Yojana Vihar within 60–90 minutes.",
+    nearbySlugs: ["preet-vihar", "patparganj", "shahdara", "indirapuram"],
+  },
+  {
+    id: "patparganj",
+    slug: "patparganj",
+    name: "Patparganj & IP Extension",
+    shortName: "Patparganj",
+    time: "60–90 Minutes",
+    hub: "IP Extension & Patparganj Road Hub",
+    pincodes: ["110092", "110091"],
+    areas: "Patparganj, IP Extension, Madhu Vihar, Mandawali, Vinod Nagar, Hasanpur",
+    landmarks: "IP Extension Metro, Max Hospital Patparganj, Hasanpur Depot",
+    seoTitle: "Vape Shop in Patparganj & IP Extension Delhi — Same-Day Delivery",
+    seoDescription:
+      "Buy genuine ELFBAR, Lost Mary, IGET & nic salts in Patparganj & IP Extension, Delhi. Fast 60–90 min discreet apartment delivery with COD & UPI.",
+    keywords: [
+      "vape shop patparganj",
+      "vape shop ip extension",
+      "vape delivery madhu vihar delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Fast society-gate and doorstep vape delivery in Patparganj and IP Extension residential apartments with QR verification.",
+    localGuide:
+      "Our IP Extension & Patparganj courier line serves cooperative housing societies across Madhu Vihar, Patparganj, and East Vinod Nagar daily from 10:00 AM to 11:30 PM with zero outer branding.",
+    nearbySlugs: ["mayur-vihar", "laxmi-nagar", "preet-vihar", "vivek-vihar"],
+  },
+  {
+    id: "krishna-nagar",
+    slug: "krishna-nagar",
+    name: "Krishna Nagar & Geeta Colony",
+    shortName: "Krishna Nagar",
+    time: "60–90 Minutes",
+    hub: "Krishna Nagar Lal Quarter Express Hub",
+    pincodes: ["110051", "110031"],
+    areas: "Krishna Nagar, Geeta Colony, Gandhi Nagar, Jagatpuri, Chander Nagar, East Azad Nagar",
+    landmarks: "Krishna Nagar Metro, Lal Quarter Market, Geeta Colony Flyover",
+    seoTitle: "Vape Shop in Krishna Nagar & Geeta Colony Delhi — 60-Min Delivery",
+    seoDescription:
+      "Authentic vape shop in Krishna Nagar & Geeta Colony, East Delhi. Order QR-verified ELFBAR, IGET & pod kits with 60–90 min delivery and Cash on Delivery.",
+    keywords: [
+      "vape shop krishna nagar delhi",
+      "vape shop geeta colony",
+      "vape delivery east delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Express East Delhi vape delivery for Krishna Nagar, Lal Quarter, Geeta Colony, and Jagatpuri with Cash on Delivery.",
+    localGuide:
+      "Serving Krishna Nagar Lal Quarter and Geeta Colony blocks with fresh-batch disposables, UK nic salts, and refillable pod kits delivered discreetly within 60–90 minutes.",
+    nearbySlugs: ["laxmi-nagar", "preet-vihar", "shahdara", "vivek-vihar"],
+  },
+  {
+    id: "ashok-vihar",
+    slug: "ashok-vihar",
+    name: "Ashok Vihar & Keshav Puram",
+    shortName: "Ashok Vihar",
+    time: "60–90 Minutes",
+    hub: "Ashok Vihar Phase 1–3 & Wazirpur Hub",
+    pincodes: ["110052", "110035"],
+    areas: "Ashok Vihar Phase 1–4, Keshav Puram, Shastri Nagar, Tri Nagar, Deep Market",
+    landmarks: "Keshav Puram Metro, Deep Market Ashok Vihar, Satyawati College",
+    seoTitle: "Vape Shop in Ashok Vihar & Keshav Puram Delhi — 60-Min Delivery",
+    seoDescription:
+      "Order 100% original vapes in Ashok Vihar & Keshav Puram, North Delhi. Fast 60–90 min discreet delivery of ELFBAR, IGET, Lost Mary & IQOS with COD & UPI.",
+    keywords: [
+      "vape shop ashok vihar",
+      "vape delivery keshav puram",
+      "vape store north delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "North-West Delhi's reliable express hub for Ashok Vihar Phase 1–4, Keshav Puram, and Shastri Nagar.",
+    localGuide:
+      "Dispatched from our North-West ring road line near Deep Market and Keshav Puram Metro, orders reach Ashok Vihar Phase 1–4 residences in 60–90 minutes with scratch-QR verification at delivery.",
+    nearbySlugs: ["pitampura", "model-town", "kamla-nagar", "shalimar-bagh"],
+  },
+  {
+    id: "shalimar-bagh",
+    slug: "shalimar-bagh",
+    name: "Shalimar Bagh & Azadpur",
+    shortName: "Shalimar Bagh",
+    time: "60–90 Minutes",
+    hub: "Shalimar Bagh & Haiderpur Metro Hub",
+    pincodes: ["110088", "110033"],
+    areas: "Shalimar Bagh, Haiderpur, Azadpur, Adarsh Nagar, Jahangirpuri, Mahendra Park",
+    landmarks: "Shalimar Bagh Metro, Max Hospital Shalimar Bagh, Azadpur Metro",
+    seoTitle: "Vape Shop in Shalimar Bagh & Azadpur Delhi — Same-Day Delivery",
+    seoDescription:
+      "Buy genuine disposable vapes, pod systems & nic salts in Shalimar Bagh & Azadpur, Delhi. Express 60–90 min discreet doorstep delivery with COD & UPI.",
+    keywords: [
+      "vape shop shalimar bagh",
+      "vape delivery azadpur delhi",
+      "vape store adarsh nagar delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Fast Pink & Yellow Line metro corridor delivery across Shalimar Bagh, Azadpur, and Adarsh Nagar.",
+    localGuide:
+      "Our Shalimar Bagh dispatch riders cover all A–D blocks, Haiderpur, and Adarsh Nagar with tamper-sealed packages and instant UPI/COD support.",
+    nearbySlugs: ["pitampura", "rohini", "model-town", "ashok-vihar"],
+  },
+  {
+    id: "mukherjee-nagar",
+    slug: "mukherjee-nagar",
+    name: "Mukherjee Nagar & Hudson Lane",
+    shortName: "Mukherjee Nagar",
+    time: "45–75 Minutes",
+    hub: "GTB Nagar & Hudson Lane Dispatch Hub",
+    pincodes: ["110009", "110007"],
+    areas: "Mukherjee Nagar, Hudson Lane, Outram Lines, Hakikat Nagar, Vijay Nagar, Kingsway Camp",
+    landmarks: "GTB Nagar Metro, Hudson Lane Cafes, Batra Cinema, Kingsway Camp",
+    seoTitle: "Vape Shop in Mukherjee Nagar & Hudson Lane Delhi — 45-Min COD",
+    seoDescription:
+      "Express 45–75 min vape delivery in Mukherjee Nagar, Hudson Lane & Vijay Nagar (21+ adults). Original ELFBAR, IGET, Lost Mary & Caliburn pods with COD.",
+    keywords: [
+      "vape shop mukherjee nagar",
+      "vape shop hudson lane delhi",
+      "vape delivery gtb nagar",
+      "vape shop delhi",
+    ],
+    description:
+      "Rapid 45–75 minute North Delhi delivery across Mukherjee Nagar, Hudson Lane, and Vijay Nagar for 21+ adult customers.",
+    localGuide:
+      "Stationed minutes from GTB Nagar Metro and Hudson Lane, our North Delhi rider hub delivers factory-sealed disposables and refillable pod kits with strict 21+ age check and discreet packaging.",
+    nearbySlugs: ["model-town", "kamla-nagar", "civil-lines", "ashok-vihar"],
+  },
+  {
+    id: "prashant-vihar",
+    slug: "prashant-vihar",
+    name: "Prashant Vihar & Rohini Sector 14",
+    shortName: "Prashant Vihar",
+    time: "60–90 Minutes",
+    hub: "Rohini Sector 14 & Prashant Vihar Hub",
+    pincodes: ["110085", "110089"],
+    areas: "Prashant Vihar, Rohini Sector 14, Sector 13, Sector 11, Sector 15, Sector 16",
+    landmarks: "Rohini West Metro, Unity One Mall, Japanese Park, PVR Prashant Vihar",
+    seoTitle: "Vape Shop in Prashant Vihar & Rohini Sector 14 — Express Delivery",
+    seoDescription:
+      "Order 100% original ELFBAR, IGET, Lost Mary & pod kits in Prashant Vihar & Rohini Sector 11–16. 60–90 min discreet COD & UPI delivery by Vape Shop Delhi.",
+    keywords: [
+      "vape shop prashant vihar",
+      "vape shop rohini sector 14",
+      "vape delivery rohini sector 13",
+      "vape shop delhi",
+    ],
+    description:
+      "Dedicated Rohini Sector 11–16 and Prashant Vihar express hub with fresh-batch disposables and replacement coils.",
+    localGuide:
+      "Covering Prashant Vihar, Japanese Park, and Rohini Sectors 11 through 16, our North-West express line offers rapid doorstep delivery with full QR-code authenticity verification.",
+    nearbySlugs: ["rohini", "pitampura", "shalimar-bagh", "paschim-vihar"],
+  },
+  {
+    id: "tilak-nagar",
+    slug: "tilak-nagar",
+    name: "Tilak Nagar & Subhash Nagar",
+    shortName: "Tilak Nagar",
+    time: "45–75 Minutes",
+    hub: "Tilak Nagar & Pacific Mall Corridor Hub",
+    pincodes: ["110018", "110027"],
+    areas: "Tilak Nagar, Subhash Nagar, Hari Nagar, Fateh Nagar, Ganesh Nagar, Ashok Nagar",
+    landmarks: "Tilak Nagar Metro, Subhash Nagar Metro, Pacific Mall Tagore Garden",
+    seoTitle: "Vape Shop in Tilak Nagar & Subhash Nagar Delhi — 45-Min Delivery",
+    seoDescription:
+      "Buy 100% original vapes in Tilak Nagar, Subhash Nagar & Hari Nagar, West Delhi. 45–75 min express delivery of ELFBAR, IGET, Lost Mary & pods with COD.",
+    keywords: [
+      "vape shop tilak nagar",
+      "vape shop subhash nagar delhi",
+      "vape delivery hari nagar west delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Fast Blue Line metro corridor delivery across Tilak Nagar, Subhash Nagar, and Hari Nagar in West Delhi.",
+    localGuide:
+      "Our West Delhi hub near Tilak Nagar Metro and Pacific Mall ensures 45–75 minute discreet delivery across Subhash Nagar, Hari Nagar, and Ashok Nagar with Cash on Delivery and UPI.",
+    nearbySlugs: ["rajouri-garden", "janakpuri", "vikaspuri", "paschim-vihar"],
+  },
+  {
+    id: "vikaspuri",
+    slug: "vikaspuri",
+    name: "Vikaspuri & Uttam Nagar",
+    shortName: "Vikaspuri",
+    time: "60–90 Minutes",
+    hub: "Vikaspuri & Janakpuri West Dispatch Line",
+    pincodes: ["110018", "110059"],
+    areas: "Vikaspuri, Uttam Nagar, Bodella, Hastsal, Vikas Nagar, Janakpuri West",
+    landmarks: "Janakpuri West Metro, Uttam Nagar East Metro, District Centre",
+    seoTitle: "Vape Shop in Vikaspuri & Uttam Nagar Delhi — Same-Day COD",
+    seoDescription:
+      "Order genuine ELFBAR, IGET, Lost Mary & nic salts in Vikaspuri & Uttam Nagar, West Delhi. Fast 60–90 min discreet doorstep delivery with COD & UPI.",
+    keywords: [
+      "vape shop vikaspuri",
+      "vape shop uttam nagar delhi",
+      "vape delivery west delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Reliable same-day vape delivery across Vikaspuri blocks, Uttam Nagar, and Janakpuri West with QR-verified stock.",
+    localGuide:
+      "Serving Vikaspuri, Bodella, and Uttam Nagar East/West neighborhoods, Vape Shop Delhi delivers factory-sealed devices in plain boxes within 60–90 minutes.",
+    nearbySlugs: ["janakpuri", "tilak-nagar", "dwarka", "paschim-vihar"],
+  },
+  {
+    id: "kirti-nagar",
+    slug: "kirti-nagar",
+    name: "Kirti Nagar & Moti Nagar",
+    shortName: "Kirti Nagar",
+    time: "45–75 Minutes",
+    hub: "Kirti Nagar & Moti Nagar Metro Hub",
+    pincodes: ["110015", "110027"],
+    areas: "Kirti Nagar, Moti Nagar, Ramesh Nagar, Mansarovar Garden, Bali Nagar, Karampura",
+    landmarks: "Kirti Nagar Metro, Moments Mall, Moti Nagar Metro, DLF Capital Greens",
+    seoTitle: "Vape Shop in Kirti Nagar & Moti Nagar Delhi — 45-Min Delivery",
+    seoDescription:
+      "Authentic vape shop in Kirti Nagar, Moti Nagar & DLF Capital Greens, Delhi. 45–75 min discreet delivery of ELFBAR, IGET, IQOS & pod kits with COD & UPI.",
+    keywords: [
+      "vape shop kirti nagar",
+      "vape shop moti nagar delhi",
+      "vape delivery ramesh nagar",
+      "vape shop delhi",
+    ],
+    description:
+      "Express 45–75 minute delivery for Kirti Nagar, Moti Nagar, DLF Capital Greens, and Ramesh Nagar.",
+    localGuide:
+      "Located along the Najafgarh Road corridor, our riders reach Kirti Nagar, Moti Nagar, and DLF Capital Greens in under 75 minutes with 100% genuine QR-verified devices.",
+    nearbySlugs: ["rajouri-garden", "punjabi-bagh", "karol-bagh", "rajendra-place"],
+  },
+  {
+    id: "delhi-cantt",
+    slug: "delhi-cantt",
+    name: "Delhi Cantt & Naraina",
+    shortName: "Delhi Cantt",
+    time: "60–90 Minutes",
+    hub: "Dhaula Kuan & Naraina Vihar Dispatch Hub",
+    pincodes: ["110010", "110028"],
+    areas: "Delhi Cantt, Naraina Vihar, Dhaula Kuan, Inderpuri, Mayapuri, Kirby Place",
+    landmarks: "Dhaula Kuan Metro, Naraina Vihar Metro, Sadar Bazar Delhi Cantt",
+    seoTitle: "Vape Shop in Delhi Cantt, Naraina & Dhaula Kuan — Express Delivery",
+    seoDescription:
+      "Same-day discreet vape delivery in Delhi Cantt, Naraina Vihar, Inderpuri & Dhaula Kuan. Original ELFBAR, IGET & pod systems with COD & UPI.",
+    keywords: [
+      "vape shop delhi cantt",
+      "vape shop naraina vihar",
+      "vape delivery dhaula kuan delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Discreet same-day vape courier across Delhi Cantt, Naraina Vihar, Inderpuri, and Dhaula Kuan.",
+    localGuide:
+      "Our Ring Road & Dhaula Kuan express line handles quick, unbranded handoffs across Naraina Vihar, Inderpuri, and Delhi Cantt perimeter gates.",
+    nearbySlugs: ["vasant-vihar", "rajouri-garden", "karol-bagh", "palam"],
+  },
+  {
+    id: "palam",
+    slug: "palam",
+    name: "Palam, Mahipalpur & Aerocity",
+    shortName: "Aerocity & Palam",
+    time: "45–75 Minutes",
+    hub: "IGI Airport, Aerocity & Palam Hub",
+    pincodes: ["110037", "110045", "110077"],
+    areas: "Aerocity, Mahipalpur, Palam, Manglapuri, Dabri, Dwarka Sector 7–8",
+    landmarks: "Delhi Aerocity Metro, IGI Terminal 3, Worldmark Aerocity, Palam Metro",
+    seoTitle: "Vape Shop in Aerocity, Mahipalpur & Palam Delhi — 45-Min Hotel COD",
+    seoDescription:
+      "Need express vape delivery at Aerocity hotels, Mahipalpur, or Palam near IGI Airport? 45–75 min discreet lobby/doorstep delivery with COD & UPI.",
+    keywords: [
+      "vape shop aerocity delhi",
+      "vape delivery mahipalpur",
+      "vape shop palam delhi",
+      "vape near igi airport delhi",
+    ],
+    description:
+      "Dedicated 45–75 minute express delivery for Aerocity hotels, Mahipalpur, and Palam near IGI Airport.",
+    localGuide:
+      "Travelers and residents near Aerocity Worldmark, Mahipalpur hotels, and Palam receive rapid, discreet plain-box handoffs with instant UPI or Cash on Delivery.",
+    nearbySlugs: ["dwarka", "vasant-kunj", "vasant-vihar", "delhi-cantt"],
+  },
+  {
+    id: "kalkaji",
+    slug: "kalkaji",
+    name: "Kalkaji, Nehru Place & Govindpuri",
+    shortName: "Kalkaji",
+    time: "45–75 Minutes",
+    hub: "Nehru Place & Kalkaji Mandir Dispatch Hub",
+    pincodes: ["110019", "110020"],
+    areas: "Kalkaji, Nehru Place, Govindpuri, Tuglakabad Extension, Kalkaji Extension",
+    landmarks: "Nehru Place Metro, Kalkaji Mandir Metro, Epicuria Mall Nehru Place",
+    seoTitle: "Vape Shop in Kalkaji & Nehru Place South Delhi — 45-Min Delivery",
+    seoDescription:
+      "Order 100% original ELFBAR, IGET, Lost Mary & IQOS in Kalkaji, Nehru Place & Govindpuri. Fast 45–75 min discreet COD & UPI delivery by Vape Shop Delhi.",
+    keywords: [
+      "vape shop kalkaji",
+      "vape shop nehru place delhi",
+      "vape delivery govindpuri",
+      "vape shop delhi",
+    ],
+    description:
+      "Express 45–75 minute South-East Delhi delivery across Kalkaji, Nehru Place offices, and Govindpuri.",
+    localGuide:
+      "Dispatched from our Nehru Place & Kalkaji Mandir hub, orders reach Epicuria, Nehru Place commercial towers, and Kalkaji residential blocks in under 75 minutes.",
+    nearbySlugs: ["greater-kailash", "cr-park", "lajpat-nagar", "new-friends-colony"],
+  },
+  {
+    id: "cr-park",
+    slug: "cr-park",
+    name: "CR Park & Alaknanda",
+    shortName: "CR Park",
+    time: "45–75 Minutes",
+    hub: "Chittaranjan Park & Alaknanda Hub",
+    pincodes: ["110019"],
+    areas: "CR Park (Chittaranjan Park), Alaknanda, Tara Apartments, Mandakini Enclave, Greater Kailash 2",
+    landmarks: "CR Park Market 1 & 2, Alaknanda Market, Greater Kailash Metro",
+    seoTitle: "Vape Shop in CR Park & Alaknanda South Delhi — 45-Min Delivery",
+    seoDescription:
+      "Genuine QR-verified vapes delivered to CR Park & Alaknanda, South Delhi in 45–75 mins. Shop ELFBAR, IGET, Lost Mary & UK nic salts with COD & UPI.",
+    keywords: [
+      "vape shop cr park delhi",
+      "vape shop alaknanda south delhi",
+      "vape delivery chittaranjan park",
+      "vape shop delhi",
+    ],
+    description:
+      "Rapid South Delhi delivery for Chittaranjan Park (CR Park), Alaknanda, and Mandakini Enclave.",
+    localGuide:
+      "Serving CR Park Market 1 & 2, Alaknanda, and neighboring GK-2 pockets with 100% original sealed vapes and discreet Cash on Delivery.",
+    nearbySlugs: ["greater-kailash", "kalkaji", "saket", "south-extension"],
+  },
+  {
+    id: "new-friends-colony",
+    slug: "new-friends-colony",
+    name: "New Friends Colony (NFC) & Okhla",
+    shortName: "New Friends Colony",
+    time: "45–75 Minutes",
+    hub: "NFC Community Centre & Okhla Hub",
+    pincodes: ["110025", "110020", "110065"],
+    areas: "New Friends Colony (NFC), Maharani Bagh, Sukhdev Vihar, Okhla Phase 1–3, Jamia Nagar",
+    landmarks: "Sukhdev Vihar Metro, NFC Community Centre, Escorts Heart Institute, Okhla NSIC",
+    seoTitle: "Vape Shop in New Friends Colony (NFC) & Okhla — 45-Min Delivery",
+    seoDescription:
+      "Order original ELFBAR, IGET, IQOS & pod kits in New Friends Colony, Maharani Bagh & Okhla, Delhi. Fast 45–75 min discreet COD & UPI delivery.",
+    keywords: [
+      "vape shop new friends colony",
+      "vape shop nfc delhi",
+      "vape delivery okhla delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Express 45–75 minute delivery for New Friends Colony, Maharani Bagh, Sukhdev Vihar, and Okhla Phase 1–3.",
+    localGuide:
+      "Our NFC & Sukhdev Vihar rider line delivers authentic disposables, IQOS ILUMA, and replacement pods across Maharani Bagh and Okhla commercial/residential zones.",
+    nearbySlugs: ["lajpat-nagar", "kalkaji", "jasola", "mayur-vihar"],
+  },
+  {
+    id: "jasola",
+    slug: "jasola",
+    name: "Jasola & Sarita Vihar",
+    shortName: "Jasola & Sarita Vihar",
+    time: "60–90 Minutes",
+    hub: "Jasola Apollo & Sarita Vihar Express Hub",
+    pincodes: ["110025", "110076"],
+    areas: "Jasola Vihar, Jasola District Centre, Sarita Vihar, Mohan Cooperative, Kalindi Kunj",
+    landmarks: "Jasola Apollo Metro, Pacific Mall Jasola, Sarita Vihar Metro",
+    seoTitle: "Vape Shop in Jasola & Sarita Vihar Delhi — 60-Min Delivery",
+    seoDescription:
+      "Same-day discreet vape delivery in Jasola Vihar, Jasola District Centre & Sarita Vihar, South-East Delhi. 100% original stock with COD & UPI.",
+    keywords: [
+      "vape shop jasola delhi",
+      "vape shop sarita vihar",
+      "vape delivery mohan estate",
+      "vape shop delhi",
+    ],
+    description:
+      "Fast Violet Line metro corridor delivery across Jasola District Centre, Sarita Vihar, and Mohan Estate.",
+    localGuide:
+      "Serving corporate towers in Jasola District Centre and residential pockets in Sarita Vihar and Jasola Vihar with plain, unbranded boxes and QR-verified devices.",
+    nearbySlugs: ["new-friends-colony", "kalkaji", "faridabad", "mayur-vihar"],
+  },
+  {
+    id: "chattarpur",
+    slug: "chattarpur",
+    name: "Chattarpur, Mehrauli & Sultanpur",
+    shortName: "Chattarpur",
+    time: "60–90 Minutes",
+    hub: "Chattarpur Metro & MG Road Dispatch Hub",
+    pincodes: ["110074", "110030"],
+    areas: "Chattarpur, Mehrauli, Sultanpur, Ghitorni, Vasant Kunj Farms, Rajpur Khurd",
+    landmarks: "Chattarpur Metro, Qutab Minar Metro, Sultanpur Metro, DLF Farms",
+    seoTitle: "Vape Shop in Chattarpur & Mehrauli South Delhi — Same-Day COD",
+    seoDescription:
+      "Order original ELFBAR, IGET, Lost Mary & IQOS in Chattarpur, Mehrauli & Sultanpur, South Delhi. 60–90 min discreet farmhouse & home delivery.",
+    keywords: [
+      "vape shop chattarpur delhi",
+      "vape shop mehrauli",
+      "vape delivery sultanpur delhi",
+      "vape shop delhi",
+    ],
+    description:
+      "Discreet same-day vape delivery across Chattarpur, Mehrauli, Sultanpur, and Ghitorni along the Yellow Line.",
+    localGuide:
+      "Our Chattarpur & MG Road rider line delivers factory-sealed vapes and party packs to Chattarpur Enclave, Mehrauli, and Sultanpur estates in 60–90 minutes.",
+    nearbySlugs: ["saket", "vasant-kunj", "south-delhi", "gurugram"],
+  },
+  {
+    id: "munirka",
+    slug: "munirka",
+    name: "Munirka, Safdarjung Enclave & RK Puram",
+    shortName: "Safdarjung & Munirka",
+    time: "45–75 Minutes",
+    hub: "Safdarjung Enclave & Munirka Corridor Hub",
+    pincodes: ["110029", "110067", "110022"],
+    areas: "Safdarjung Enclave, Munirka, RK Puram, Bhikaji Cama Place, Humayunpur, Ber Sarai",
+    landmarks: "Bhikaji Cama Place Metro, Munirka Metro, Deer Park, Safdarjung Hospital",
+    seoTitle: "Vape Shop in Safdarjung Enclave, Munirka & RK Puram — 45-Min COD",
+    seoDescription:
+      "Fast 45–75 min vape delivery in Safdarjung Enclave, Munirka, RK Puram & Bhikaji Cama Place. 100% original QR-verified vapes with COD & UPI.",
+    keywords: [
+      "vape shop safdarjung enclave",
+      "vape shop munirka delhi",
+      "vape delivery rk puram",
+      "vape shop delhi",
+    ],
+    description:
+      "Rapid South-West Delhi delivery across Safdarjung Enclave, Humayunpur, Munirka, and RK Puram.",
+    localGuide:
+      "Located right between Green Park and Vasant Vihar, our Safdarjung & Munirka hub delivers genuine disposables, pod kits, and nic salts in 45–75 minutes.",
+    nearbySlugs: ["green-park", "hauz-khas", "vasant-vihar", "south-delhi"],
+  },
+  {
+    id: "rajendra-place",
+    slug: "rajendra-place",
+    name: "Rajendra Place & Patel Nagar",
+    shortName: "Patel Nagar",
+    time: "45–75 Minutes",
+    hub: "Rajendra Place & East Patel Nagar Hub",
+    pincodes: ["110008", "110060"],
+    areas: "Rajendra Place, East Patel Nagar, West Patel Nagar, South Patel Nagar, Shadipur, Old Rajinder Nagar",
+    landmarks: "Rajendra Place Metro, Patel Nagar Metro, BLK-Max Hospital, Shadipur",
+    seoTitle: "Vape Shop in Patel Nagar & Rajendra Place Delhi — 45-Min Delivery",
+    seoDescription:
+      "Order 100% original ELFBAR, IGET, Lost Mary & pod kits in Patel Nagar & Rajendra Place, Central Delhi. 45–75 min discreet delivery with COD & UPI.",
+    keywords: [
+      "vape shop patel nagar delhi",
+      "vape shop rajendra place",
+      "vape delivery old rajinder nagar",
+      "vape shop delhi",
+    ],
+    description:
+      "Express 45–75 minute Central-West Delhi delivery across Patel Nagar, Rajendra Place, and Old Rajinder Nagar.",
+    localGuide:
+      "Our Blue Line express hub at Rajendra Place serves East/West Patel Nagar and Old Rajinder Nagar with plain, tamper-sealed boxes and instant QR verification.",
+    nearbySlugs: ["karol-bagh", "kirti-nagar", "connaught-place", "punjabi-bagh"],
+  },
+  {
+    id: "paharganj",
+    slug: "paharganj",
+    name: "Paharganj & New Delhi Station",
+    shortName: "Paharganj",
+    time: "45–75 Minutes",
+    hub: "New Delhi Railway Station & Paharganj Hub",
+    pincodes: ["110055", "110001"],
+    areas: "Paharganj, Main Bazar, Jhandewalan, Ramakrishna Ashram Marg, New Delhi Railway Station",
+    landmarks: "New Delhi Metro, RK Ashram Marg Metro, Paharganj Main Bazar",
+    seoTitle: "Vape Shop in Paharganj & New Delhi Station — 45-Min Hotel Delivery",
+    seoDescription:
+      "Fast 45–75 min vape delivery to Paharganj hotels and Central Delhi near New Delhi Railway Station. 100% original QR-verified vapes with COD & UPI.",
+    keywords: [
+      "vape shop paharganj delhi",
+      "vape delivery new delhi railway station",
+      "vape near rk ashram metro",
+      "vape shop delhi",
+    ],
+    description:
+      "Rapid 45–75 minute Central Delhi & hotel delivery across Paharganj, RK Ashram Marg, and New Delhi Railway Station.",
+    localGuide:
+      "Positioned minutes from Connaught Place and New Delhi Railway Station, our Central Delhi riders deliver discreetly to Paharganj hotels and residences with COD and UPI.",
+    nearbySlugs: ["connaught-place", "karol-bagh", "civil-lines", "rajendra-place"],
+  },
 ];
+
+const REGION_BY_SLUG = {
+  gurugram: "HR",
+  "dlf-cyber-city": "HR",
+  "golf-course-road": "HR",
+  faridabad: "HR",
+  noida: "UP",
+  "noida-sector-18": "UP",
+  "noida-sector-62": "UP",
+  indirapuram: "UP",
+  ghaziabad: "UP",
+};
+
+export function getLocationRegion(slug) {
+  return REGION_BY_SLUG[slug] || "DL";
+}
 
 export function getLocationBySlug(slug) {
   return DELHI_LOCATIONS.find((loc) => loc.slug === slug);
