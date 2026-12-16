@@ -7,9 +7,11 @@ export const metadata = {
   alternates: {
     canonical: "/brands",
   },
-  title: "Official Vape Brands in Delhi — ELFBAR, IGET, Lost Mary, IQOS & Uwell",
+  title: {
+    absolute: "Official Vape Brands in Delhi | Vape Shop Delhi",
+  },
   description:
-    "Explore all 12 official vape brands stocked at Vape Shop Delhi: ELFBAR, IGET, Lost Mary, IQOS, Uwell Caliburn, Nasty, Vaporesso, VOOPOO, Geekvape, Bang Box, VGOD & SMOK.",
+    "Explore 12 official vape brands at Vape Shop Delhi: ELFBAR, IGET, Lost Mary, IQOS, Uwell Caliburn, Nasty, Vaporesso, VOOPOO, Geekvape, Bang Box, VGOD & SMOK.",
   keywords: [
     "vape brands delhi",
     "elfbar delhi",
@@ -24,16 +26,60 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/brands",
     siteName: "Vape Shop Delhi",
-    title: "Official Vape Brands in Delhi — ELFBAR, IGET, Lost Mary, IQOS & Uwell",
+    title: "Official Vape Brands in Delhi | Vape Shop Delhi",
     description:
       "Shop 12 official QR-verified vape brands at Vape Shop Delhi with 2-hour same-day delivery across Delhi NCR.",
-    images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "Vape Shop Delhi Official Brands" }],
+    images: [{ url: "/banner/vape-shop-delhi-original-vapes-banner.webp", width: 1200, height: 630, alt: "Vape Shop Delhi Official Brands" }],
   },
 };
 
 export default function BrandsPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Official Vape Brands",
+        item: "https://www.vapeshopsindelhi.com/brands",
+      },
+    ],
+  };
+
+  const brandListSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Official Vape Brands at Vape Shop Delhi",
+    url: "https://www.vapeshopsindelhi.com/brands",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: BRANDS.length,
+      itemListElement: BRANDS.map((b, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: b.brandName,
+        url: `https://www.vapeshopsindelhi.com/brands/${b.slug}`,
+      })),
+    },
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(brandListSchema) }}
+      />
       <section aria-labelledby="brands-heading" className="section-spacing bg-white">
         <div className="site-container space-y-8">
           <div className="space-y-4">

@@ -5,6 +5,7 @@ import { FiArrowLeft, FiCheckCircle, FiShield, FiExternalLink } from "react-icon
 import { FaWhatsapp } from "react-icons/fa";
 import { BRANDS, getBrandBySlug } from "@/data/brands";
 import { CATALOG_ITEMS } from "@/data/catalog";
+import { DELHI_LOCATIONS } from "@/data/locations";
 
 export function generateStaticParams() {
   return BRANDS.map((b) => ({ slug: b.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }) {
       canonical: `/brands/${brand.slug}`,
     },
     title: {
-      absolute: `${brand.seoTitle} | Vape Shop Delhi`,
+      absolute: brand.seoTitle,
     },
     description: brand.seoDescription,
     keywords: brand.keywords,
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }) {
       description: brand.seoDescription,
       images: [
         {
-          url: "/banner/banner1.png",
+          url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
           width: 1200,
           height: 630,
           alt: `${brand.brandName} Vapes in Delhi - Vape Shop Delhi`,
@@ -250,6 +251,31 @@ export default async function BrandDetailPage({ params }) {
               );
             })}
           </div>
+
+          {/* Semantic HTML Brand Guide */}
+          <article className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#001c5c]">
+              Why Buy Genuine {brand.brandName} from{" "}
+              <span className="text-[#c20117]">Vape Shop Delhi</span>?
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              {brand.intro} We dispatch factory-sealed {brand.brandName} stock
+              across {DELHI_LOCATIONS.length} Delhi NCR zones from 10:00 AM to
+              11:30 PM with Cash on Delivery and instant UPI after QR seal
+              verification.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {DELHI_LOCATIONS.slice(0, 8).map((loc) => (
+                <Link
+                  key={loc.slug}
+                  href={`/delhi-delivery/${loc.slug}`}
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:text-[#c20117]"
+                >
+                  {brand.brandName} in {loc.shortName}
+                </Link>
+              ))}
+            </div>
+          </article>
         </div>
       </section>
     </div>

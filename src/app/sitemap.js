@@ -5,7 +5,7 @@ import { COLLECTIONS } from "@/data/collections";
 import { BRANDS } from "@/data/brands";
 
 const BASE_URL = "https://www.vapeshopsindelhi.com";
-const SITE_LAST_MODIFIED = new Date("2026-12-15T11:00:00+05:30");
+const SITE_LAST_MODIFIED = new Date("2026-12-16T18:30:00+05:30");
 
 function parseBlogDate(dateStr) {
   const parsed = new Date(dateStr);
@@ -21,12 +21,17 @@ export default function sitemap() {
       lastModified,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [
+        `${BASE_URL}/banner/vape-shop-delhi-original-vapes-banner.webp`,
+        `${BASE_URL}/banner/vape-shop-delhi-same-day-delivery-banner.webp`,
+      ],
     },
     {
       url: `${BASE_URL}/vapes`,
       lastModified,
       changeFrequency: "daily",
       priority: 0.95,
+      images: CATALOG_ITEMS.slice(0, 12).map((item) => `${BASE_URL}${item.image}`),
     },
     {
       url: `${BASE_URL}/delhi-delivery`,
@@ -47,6 +52,30 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/best-disposable-vape-in-delhi`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: CATALOG_ITEMS.filter((i) => i.category === "Disposables")
+        .slice(0, 8)
+        .map((i) => `${BASE_URL}${i.image}`),
+    },
+    {
+      url: `${BASE_URL}/same-day-vape-delivery-delhi`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/disposable-vape-under-2000-delhi`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.85,
+      images: CATALOG_ITEMS.filter((i) => i.price <= 2000).map(
+        (i) => `${BASE_URL}${i.image}`
+      ),
+    },
+    {
       url: `${BASE_URL}/qr-verification-guide`,
       lastModified,
       changeFrequency: "monthly",
@@ -57,6 +86,36 @@ export default function sitemap() {
       lastModified,
       changeFrequency: "weekly",
       priority: 0.85,
+    },
+    {
+      url: `${BASE_URL}/about`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}/contact`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}/privacy-policy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/terms`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/refund-policy`,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.3,
     },
   ];
 
@@ -72,6 +131,9 @@ export default function sitemap() {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.9,
+    images: CATALOG_ITEMS.filter((item) => item.category === col.categoryName).map(
+      (item) => `${BASE_URL}${item.image}`
+    ),
   }));
 
   const brandRoutes = BRANDS.map((brand) => ({
@@ -79,6 +141,9 @@ export default function sitemap() {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.85,
+    images: CATALOG_ITEMS.filter(
+      (item) => item.brand.toLowerCase() === brand.brandName.toLowerCase()
+    ).map((item) => `${BASE_URL}${item.image}`),
   }));
 
   const catalogRoutes = CATALOG_ITEMS.map((item) => ({
@@ -86,6 +151,7 @@ export default function sitemap() {
     lastModified,
     changeFrequency: "weekly",
     priority: 0.85,
+    images: [`${BASE_URL}${item.image}`],
   }));
 
   const blogRoutes = BLOG_POSTS.map((post) => ({

@@ -6,6 +6,7 @@ import AboutSection from "@/components/AboutSection";
 import DelhiLocationsSection from "@/components/DelhiLocationsSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import VapeGuideSection from "@/components/VapeGuideSection";
 import FaqSection from "@/components/FaqSection";
 import { CATALOG_ITEMS } from "@/data/catalog";
 
@@ -14,26 +15,33 @@ export const metadata = {
     canonical: "/",
   },
   title: {
-    absolute: "Vape Shop Delhi — #1 Original Vape Store in Delhi NCR [2-Hr COD]",
+    absolute: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
   },
   description:
-    "Vape Shop Delhi — #1 online vape shop in Delhi NCR for 100% QR-verified ELFBAR, IGET, Lost Mary, IQOS & Caliburn pods. 45–120 min discreet delivery with COD & UPI.",
+    "Best Vape Shop in Delhi NCR for 100% QR-verified ELFBAR, IGET, Lost Mary, IQOS & pod kits. 45-120 min discreet same-day delivery with COD & UPI.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/",
     siteName: "Vape Shop Delhi",
-    title: "Vape Shop Delhi — #1 Original Vape Store in Delhi NCR [2-Hr COD]",
+    title: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
     description:
-      "Order 100% QR-verified disposable vapes, pod systems, IQOS & nic salts at Vape Shop Delhi with 45–120 min discreet delivery and Cash on Delivery.",
+      "Order 100% QR-verified disposable vapes, pod systems, IQOS & nic salts at Vape Shop Delhi with 45-120 min discreet delivery and COD.",
     images: [
       {
-        url: "/banner/banner1.png",
+        url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
         width: 1200,
         height: 630,
         alt: "Vape Shop Delhi - Original Vapes & Same-Day Delivery in Delhi NCR",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
+    description:
+      "100% QR-verified ELFBAR, IGET, Lost Mary, IQOS & pod kits delivered across Delhi NCR in 45-120 mins with COD & UPI.",
+    images: ["/banner/vape-shop-delhi-original-vapes-banner.webp"],
   },
 };
 
@@ -41,7 +49,7 @@ const homePageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": "https://www.vapeshopsindelhi.com/#webpage",
-  name: "Vape Shop Delhi — Original Vapes, Pod Systems & Same-Day Delivery",
+  name: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
   url: "https://www.vapeshopsindelhi.com/",
   description:
     "Vape Shop Delhi is Delhi NCR's trusted online vape store for 100% authentic disposable vapes, pod systems, IQOS, and nicotine salts with 2-hour same-day delivery.",
@@ -86,6 +94,7 @@ export default function HomePage() {
       <DelhiLocationsSection />
       <ReviewsSection />
       <WhyChooseUs />
+      <VapeGuideSection />
       <FaqSection />
     </div>
   );

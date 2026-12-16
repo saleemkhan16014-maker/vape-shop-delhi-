@@ -10,14 +10,17 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { DELHI_LOCATIONS } from "@/data/locations";
+import DelhiPincodeFinder from "@/components/DelhiPincodeFinder";
 
 export const metadata = {
   alternates: {
     canonical: "/delhi-delivery",
   },
-  title: `Delhi Delivery — ${DELHI_LOCATIONS.length} Store Locations & 45-Min Express Hubs`,
+  title: {
+    absolute: `Delhi Vape Delivery (${DELHI_LOCATIONS.length} Hubs) | Vape Shop Delhi`,
+  },
   description:
-    `Same-day 45 to 120 minute vape delivery across ${DELHI_LOCATIONS.length} active hubs in Delhi NCR including South Delhi, Hauz Khas, CP, Saket, GK, Dwarka, East Delhi, North Delhi, West Delhi, Gurugram & Noida.`,
+    `Same-day 45-120 min vape delivery across ${DELHI_LOCATIONS.length} hubs in South Delhi, CP, Dwarka, Rohini, East Delhi, Gurugram & Noida with COD & UPI.`,
   keywords: [
     "vape delivery delhi",
     "same day vape delivery delhi ncr",
@@ -33,12 +36,12 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/delhi-delivery",
     siteName: "Vape Shop Delhi",
-    title: `Delhi NCR Vape Delivery — ${DELHI_LOCATIONS.length} Locations & Express Hubs | Vape Shop Delhi`,
+    title: `Delhi Vape Delivery (${DELHI_LOCATIONS.length} Hubs) | Vape Shop Delhi`,
     description:
       `Fast 45–120 minute discreet vape delivery across ${DELHI_LOCATIONS.length} Delhi NCR hubs with Cash on Delivery and UPI.`,
     images: [
       {
-        url: "/banner/banner1.png",
+        url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
         width: 1200,
         height: 630,
         alt: "Vape Shop Delhi NCR Express Delivery Hubs",
@@ -189,6 +192,8 @@ export default function DelhiDeliveryPage() {
               local dispatch details, and quick WhatsApp ordering.
             </p>
           </div>
+
+          <DelhiPincodeFinder />
         </div>
       </section>
 

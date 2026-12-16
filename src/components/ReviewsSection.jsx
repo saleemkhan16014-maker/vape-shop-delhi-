@@ -207,7 +207,7 @@ const REVIEWS = [
   },
 ];
 
-const INITIAL_COUNT = 6;
+const INITIAL_COUNT = 9;
 
 export default function ReviewsSection() {
   const [showAll, setShowAll] = useState(false);

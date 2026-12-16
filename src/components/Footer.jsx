@@ -193,13 +193,13 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* All 36 Delhi NCR Location Delivery Hubs */}
+        {/* All Delhi NCR Location Delivery Hubs */}
         <nav
           aria-label="All Delhi NCR delivery hubs"
           className="border-t border-white/15 pt-7 space-y-3.5"
         >
           <p className="text-xs font-bold uppercase tracking-wider text-white/90">
-            Same-Day Vape Delivery Hubs Across Delhi NCR:
+            Same-Day Vape Delivery Hubs Across Delhi NCR ({DELHI_LOCATIONS.length} Zones):
           </p>
           <div className="flex flex-wrap gap-2">
             {DELHI_LOCATIONS.map((loc) => (
@@ -264,6 +264,33 @@ export default function Footer() {
               |
             </span>
             <Link
+              href="/best-disposable-vape-in-delhi"
+              className="hover:text-white transition-colors"
+            >
+              Best Disposables
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/same-day-vape-delivery-delhi"
+              className="hover:text-white transition-colors"
+            >
+              Same-Day Delivery
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/disposable-vape-under-2000-delhi"
+              className="hover:text-white transition-colors"
+            >
+              Under ₹2,000
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
               href="/qr-verification-guide"
               className="hover:text-white transition-colors"
             >
@@ -283,6 +310,42 @@ export default function Footer() {
               className="hover:text-white transition-colors"
             >
               Delhi NCR Delivery
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link href="/about" className="hover:text-white transition-colors">
+              About Us
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link href="/contact" className="hover:text-white transition-colors">
+              Contact
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms
+            </Link>
+            <span aria-hidden="true" className="text-white/30">
+              |
+            </span>
+            <Link
+              href="/refund-policy"
+              className="hover:text-white transition-colors"
+            >
+              Refund Policy
             </Link>
           </div>
         </div>

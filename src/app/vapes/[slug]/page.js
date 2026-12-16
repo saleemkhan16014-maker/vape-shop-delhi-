@@ -24,16 +24,31 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const item = CATALOG_ITEMS.find((p) => p.slug === slug);
   if (!item) return { title: "Device Not Found" };
-  const pageTitle = `${item.name} Price in Delhi (₹${item.price.toLocaleString("en-IN")})`;
-  const pageDesc = `Buy original ${item.name} in Delhi NCR for ₹${item.price.toLocaleString("en-IN")} (${item.discount}). ${item.description} Discreet 45–120 min doorstep delivery with COD & UPI.`;
+  const priceTag = `₹${item.price.toLocaleString("en-IN")}`;
+  const fullCandidate = `${item.name} Price in Delhi | Vape Shop Delhi`;
+  const shortName =
+    item.name.length > 34
+      ? item.name.replace(/\s*\([^)]*\)/g, "").slice(0, 32).trim()
+      : item.name;
+  const pageTitle =
+    fullCandidate.length <= 60
+      ? fullCandidate
+      : `${shortName} Delhi (${priceTag}) | Vape Shop Delhi`.slice(0, 60).trim();
+  const pageDesc = `Buy original ${item.name} in Delhi NCR for ${priceTag} (${item.discount}). ${item.spec} with 45-120 min discreet delivery, QR check & COD.`;
+  const cleanDesc =
+    pageDesc.length <= 158
+      ? pageDesc
+      : `Buy original ${shortName} in Delhi for ${priceTag} (${item.discount}). QR-verified stock with 45-120 min same-day Delhi NCR delivery & COD.`;
   const imageUrl = `https://www.vapeshopsindelhi.com${encodeURI(item.image)}`;
 
   return {
     alternates: {
       canonical: `/vapes/${item.slug}`,
     },
-    title: pageTitle,
-    description: pageDesc,
+    title: {
+      absolute: pageTitle,
+    },
+    description: cleanDesc,
     keywords: [
       `${item.name} delhi`,
       `${item.brand} vape delhi`,
@@ -46,8 +61,8 @@ export async function generateMetadata({ params }) {
       locale: "en_IN",
       url: `https://www.vapeshopsindelhi.com/vapes/${item.slug}`,
       siteName: "Vape Shop Delhi",
-      title: `${pageTitle} | Vape Shop Delhi`,
-      description: pageDesc,
+      title: pageTitle,
+      description: cleanDesc,
       images: [
         {
           url: imageUrl,
@@ -59,8 +74,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${pageTitle} | Vape Shop Delhi`,
-      description: pageDesc,
+      title: pageTitle,
+      description: cleanDesc,
       images: [imageUrl],
     },
   };
@@ -75,10 +90,18 @@ export default async function VapeDetailPage({ params }) {
   }
 
   const savings = item.mrp - item.price;
-  const relatedItems = CATALOG_ITEMS.filter((p) => p.slug !== item.slug).slice(
-    0,
-    4
+  const sameCategoryOrBrand = CATALOG_ITEMS.filter(
+    (p) =>
+      p.slug !== item.slug &&
+      (p.category === item.category ||
+        p.brand.toLowerCase() === item.brand.toLowerCase())
   );
+  const otherItems = CATALOG_ITEMS.filter(
+    (p) =>
+      p.slug !== item.slug &&
+      !sameCategoryOrBrand.some((rel) => rel.slug === p.slug)
+  );
+  const relatedItems = [...sameCategoryOrBrand, ...otherItems].slice(0, 4);
 
   const itemSchema = {
     "@context": "https://schema.org",
@@ -149,8 +172,10 @@ export default async function VapeDetailPage({ params }) {
   const matchedBrand = BRANDS.find(
     (b) => b.brandName.toLowerCase() === item.brand.toLowerCase()
   );
-  const brandHref = matchedBrand ? `/brands/${matchedBrand.slug}` : "/brands";
   const collectionSlug = getCollectionSlugByCategory(item.category);
+  const brandHref = matchedBrand
+    ? `/brands/${matchedBrand.slug}`
+    : `/collections/${collectionSlug}`;
   const topDeliveryHubs = DELHI_LOCATIONS.slice(0, 8);
 
   const productFaqs = [

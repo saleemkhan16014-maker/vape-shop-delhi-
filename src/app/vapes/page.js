@@ -9,9 +9,11 @@ export const metadata = {
   alternates: {
     canonical: "/vapes",
   },
-  title: "All Original Vapes, Pod Kits, IQOS & Nic Salts in Delhi",
+  title: {
+    absolute: "All Original Vapes & Pod Kits in Delhi | Vape Shop Delhi",
+  },
   description:
-    "Browse all 40 original disposable vapes, refillable pod systems, IQOS ILUMA kits, and nicotine salts at Vape Shop Delhi with 2-hour same-day Delhi NCR delivery.",
+    "Browse 40+ original disposable vapes, refillable pod kits, IQOS ILUMA & nicotine salts at Vape Shop Delhi with 2-hour same-day Delhi NCR delivery & COD.",
   keywords: [
     "vapes in delhi",
     "buy vape online delhi",
@@ -24,12 +26,12 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/vapes",
     siteName: "Vape Shop Delhi",
-    title: "All Original Vapes, Pod Kits & IQOS in Delhi | Vape Shop Delhi",
+    title: "All Original Vapes & Pod Kits in Delhi | Vape Shop Delhi",
     description:
       "Shop 40+ QR-verified vapes, pod systems, and nicotine salts with 2-hour same-day delivery across Delhi NCR.",
     images: [
       {
-        url: "/banner/banner1.png",
+        url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
         width: 1200,
         height: 630,
         alt: "Vape Shop Delhi Complete Catalog",
@@ -205,6 +207,30 @@ export default function AllVapesPage() {
               );
             })}
           </div>
+
+          <article className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#001c5c]">
+              Buy 100% Original Vapes Online in{" "}
+              <span className="text-[#c20117]">Delhi NCR</span>
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Vape Shop Delhi stocks {CATALOG_ITEMS.length} authentic devices across
+              disposables, refillable pod kits, IQOS ILUMA heated systems, nicotine
+              salts, and replacement coils. Every parcel ships in plain, unmarked
+              packaging with Cash on Delivery and UPI after official QR verification.
+            </p>
+            <div className="flex flex-wrap gap-3 text-xs font-bold">
+              <Link href="/best-disposable-vape-in-delhi" className="text-[#c20117] hover:underline">
+                Best Disposable Vape in Delhi &rarr;
+              </Link>
+              <Link href="/vape-price-list-delhi" className="text-[#001c5c] hover:underline">
+                2026 Delhi Price List &rarr;
+              </Link>
+              <Link href="/same-day-vape-delivery-delhi" className="text-[#001c5c] hover:underline">
+                Same-Day Delivery Guide &rarr;
+              </Link>
+            </div>
+          </article>
         </div>
       </section>
     </div>

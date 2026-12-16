@@ -7,6 +7,7 @@ import {
   FiCheckCircle,
   FiArrowRight,
 } from "react-icons/fi";
+import { DELHI_LOCATIONS } from "@/data/locations";
 
 const TRUST_FEATURES = [
   {
@@ -55,7 +56,7 @@ export default function TrustHighlights() {
               id="delhi-trust-heading"
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#001c5c] leading-tight"
             >
-              Vape Shop Delhi &mdash;{" "}
+              Vape Shop Delhi |{" "}
               <span className="text-[#c20117]">Best Online Vape Store</span> in
               Delhi NCR
             </h1>
@@ -100,7 +101,7 @@ export default function TrustHighlights() {
                 href="/delhi-delivery"
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-[#001c5c] hover:border-[#001c5c] transition-colors"
               >
-                <span>36 Delhi NCR Hubs</span>
+                <span>{DELHI_LOCATIONS.length} Delhi NCR Hubs</span>
               </Link>
               <Link
                 href="/qr-verification-guide"
@@ -113,7 +114,6 @@ export default function TrustHighlights() {
 
           {/* Right Column: 2x2 Feature Cards (2-col on mobile as well) */}
           <div className="lg:col-span-6">
-            <h2 className="sr-only">Vape Shop Delhi Store Highlights</h2>
             <ul className="grid grid-cols-2 gap-2.5 sm:gap-4">
               {TRUST_FEATURES.map((feature) => {
                 const Icon = feature.icon;
@@ -124,9 +124,9 @@ export default function TrustHighlights() {
                         <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
+                        <h2 className="text-xs sm:text-base font-bold text-[#001c5c] leading-snug">
                           {feature.title}
-                        </h3>
+                        </h2>
                         <p className="mt-0.5 text-[11px] sm:text-sm text-slate-500 leading-snug">
                           {feature.description}
                         </p>

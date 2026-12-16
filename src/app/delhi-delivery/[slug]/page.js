@@ -17,6 +17,14 @@ import {
   getLocationRegion,
 } from "@/data/locations";
 import { CATALOG_ITEMS } from "@/data/catalog";
+import { COLLECTIONS } from "@/data/collections";
+import { BRANDS } from "@/data/brands";
+
+const REGION_LABEL = {
+  DL: "Delhi NCT",
+  HR: "Haryana NCR",
+  UP: "Uttar Pradesh NCR",
+};
 
 export function generateStaticParams() {
   return DELHI_LOCATIONS.map((loc) => ({ slug: loc.slug }));
@@ -47,7 +55,7 @@ export async function generateMetadata({ params }) {
       description: location.seoDescription,
       images: [
         {
-          url: "/banner/banner1.png",
+          url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
           width: 1200,
           height: 630,
           alt: `Vape Shop in ${location.shortName} - Express Delivery by Vape Shop Delhi`,
@@ -58,7 +66,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: location.seoTitle,
       description: location.seoDescription,
-      images: ["/banner/banner1.png"],
+      images: ["/banner/vape-shop-delhi-original-vapes-banner.webp"],
     },
   };
 }
@@ -84,6 +92,7 @@ export default async function LocationDetailPage({ params }) {
   }
 
   const addressRegion = getLocationRegion(location.slug);
+  const regionLabel = REGION_LABEL[addressRegion] || "Delhi NCR";
   const featuredProducts = getLocationFeaturedProducts(location.slug);
   const nearbyLocations = (location.nearbySlugs || [])
     .map((s) => getLocationBySlug(s))
@@ -397,14 +406,14 @@ export default async function LocationDetailPage({ params }) {
         aria-labelledby="local-guide-heading"
         className="section-spacing bg-slate-50/70 border-b border-slate-100"
       >
-        <div className="site-container">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
+        <div className="site-container space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-5">
             <h2
               id="local-guide-heading"
               className="text-xl sm:text-2xl font-extrabold text-[#001c5c]"
             >
               Online Vape Delivery in{" "}
-              <span className="text-[#c20117]">{location.shortName}</span> by{" "}
+              <span className="text-[#c20117]">{location.shortName}</span> ({regionLabel}) by{" "}
               <Link href="/" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
                 Vape Shop Delhi
               </Link>
@@ -417,7 +426,61 @@ export default async function LocationDetailPage({ params }) {
               in {location.time} with plain, unbranded packaging, Cash on Delivery, and UPI
               after you verify the official manufacturer scratch-QR code.
             </p>
-            <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#001c5c]">
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 pt-1">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-1.5">
+                <h3 className="text-sm font-bold text-[#001c5c]">
+                  1. WhatsApp Stock Check
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Share your {location.shortName} pincode ({location.pincodes[0]}) and device preference on WhatsApp for instant rider confirmation from {location.hub}.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-1.5">
+                <h3 className="text-sm font-bold text-[#001c5c]">
+                  2. Plain Discreet Dispatch
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Your order ships near {location.landmarks} in {location.time} inside an unmarked tamper-sealed box with zero external store branding.
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-1.5">
+                <h3 className="text-sm font-bold text-[#001c5c]">
+                  3. Scan QR &amp; Pay COD / UPI
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Verify the un-scratched manufacturer hologram on delivery in {location.shortName} and pay via Cash on Delivery or UPI (21+ adults only).
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Categories &amp; Brands Dispatched to {location.shortName}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {COLLECTIONS.map((col) => (
+                  <Link
+                    key={col.slug}
+                    href={`/collections/${col.slug}`}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:text-[#c20117] transition-colors"
+                  >
+                    {col.categoryName} in {location.shortName}
+                  </Link>
+                ))}
+                {BRANDS.slice(0, 6).map((b) => (
+                  <Link
+                    key={b.slug}
+                    href={`/brands/${b.slug}`}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#001c5c] hover:text-[#001c5c] transition-colors"
+                  >
+                    {b.brandName} {location.shortName}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 text-xs font-semibold text-[#001c5c] pt-1 border-t border-slate-100">
               <Link href="/vape-price-list-delhi" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
                 2026 Delhi Vape Price List
               </Link>
@@ -428,6 +491,10 @@ export default async function LocationDetailPage({ params }) {
               <span aria-hidden="true">&bull;</span>
               <Link href="/delhi-delivery" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
                 All {DELHI_LOCATIONS.length} Delhi NCR Hubs
+              </Link>
+              <span aria-hidden="true">&bull;</span>
+              <Link href="/about" className="underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                About Vape Shop Delhi
               </Link>
             </div>
           </div>

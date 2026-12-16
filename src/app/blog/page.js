@@ -6,9 +6,11 @@ export const metadata = {
   alternates: {
     canonical: "/blog",
   },
-  title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips",
+  title: {
+    absolute: "Vape Blog & Delhi Buying Guides | Vape Shop Delhi",
+  },
   description:
-    `Explore ${BLOG_POSTS.length} expert vaping guides from Vape Shop Delhi: best disposable vapes in Delhi, QR authenticity checks, pod kit comparisons, nic salts, and same-day Delhi NCR delivery.`,
+    `Explore ${BLOG_POSTS.length} expert vaping guides from Vape Shop Delhi: best disposable vapes, QR checks, pod reviews & 2-hr Delhi NCR delivery.`,
   keywords: [
     "vape blog delhi",
     "best disposable vape in delhi",
@@ -21,16 +23,53 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/blog",
     siteName: "Vape Shop Delhi",
-    title: "Vape Blog — Delhi Buying Guides, Reviews & Delivery Tips | Vape Shop Delhi",
+    title: "Vape Blog & Delhi Buying Guides | Vape Shop Delhi",
     description:
       `${BLOG_POSTS.length} expert guides from Vape Shop Delhi on best disposable vapes, QR verification, pod systems & 45-min Delhi NCR delivery.`,
-    images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "Vape Shop Delhi Blog" }],
+    images: [{ url: "/banner/vape-shop-delhi-original-vapes-banner.webp", width: 1200, height: 630, alt: "Vape Shop Delhi Blog" }],
   },
 };
 
 export default function BlogPage() {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Vape Blog",
+        item: "https://www.vapeshopsindelhi.com/blog",
+      },
+    ],
+  };
+
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Vape Shop Delhi Blog & Buying Guides",
+    url: "https://www.vapeshopsindelhi.com/blog",
+    publisher: {
+      "@id": "https://www.vapeshopsindelhi.com/#store",
+    },
+  };
+
   return (
     <div className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+      />
       <section
         aria-labelledby="blog-heading"
         className="section-spacing bg-white"

@@ -16,23 +16,38 @@ export async function generateMetadata({ params }) {
   if (!post) {
     return { title: "Guide Not Found" };
   }
+  const suffix = " | Vape Shop Delhi";
+  const maxBase = 58 - suffix.length;
+  const rawBase = post.seoTitle || post.title;
+  const cleanBase =
+    rawBase.length <= maxBase
+      ? rawBase
+      : rawBase.slice(0, maxBase).replace(/[\s:,\-–—]+$/, "");
+  const fullTitle = `${cleanBase}${suffix}`;
+  const cleanDesc =
+    post.excerpt.length <= 155
+      ? post.excerpt
+      : post.excerpt.slice(0, 152).replace(/[\s,]+$/, "") + ".";
+
   return {
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
-    title: post.title,
-    description: post.excerpt,
+    title: {
+      absolute: fullTitle,
+    },
+    description: cleanDesc,
     keywords: [post.category, "vape shop delhi", "vape guide delhi", "delhi ncr vape"],
     openGraph: {
       type: "article",
       locale: "en_IN",
       url: `https://www.vapeshopsindelhi.com/blog/${post.slug}`,
       siteName: "Vape Shop Delhi",
-      title: `${post.title} | Vape Shop Delhi`,
-      description: post.excerpt,
+      title: fullTitle,
+      description: cleanDesc,
       images: [
         {
-          url: "/banner/banner1.png",
+          url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
           width: 1200,
           height: 630,
           alt: post.title,
@@ -41,9 +56,9 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-      images: ["/banner/banner1.png"],
+      title: fullTitle,
+      description: cleanDesc,
+      images: ["/banner/vape-shop-delhi-original-vapes-banner.webp"],
     },
   };
 }
@@ -73,7 +88,7 @@ export default async function BlogDetailPage({ params }) {
     description: post.excerpt,
     datePublished: isoDate,
     dateModified: isoDate,
-    image: "https://www.vapeshopsindelhi.com/banner/banner1.png",
+    image: "https://www.vapeshopsindelhi.com/banner/vape-shop-delhi-original-vapes-banner.webp",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.vapeshopsindelhi.com/blog/${post.slug}`,

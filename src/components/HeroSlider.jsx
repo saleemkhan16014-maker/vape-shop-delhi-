@@ -8,15 +8,15 @@ import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 const BANNERS = [
   {
     id: "banner-1",
-    desktopSrc: "/banner/banner1.png",
-    mobileSrc: "/banner/mobilebanner1.png",
+    desktopSrc: "/banner/vape-shop-delhi-original-vapes-banner.webp",
+    mobileSrc: "/banner/vape-shop-delhi-mobile-hero-banner.webp",
     alt: "Vape Shop Delhi - 100% Original Disposable Vapes and Pod Systems with Express Same-Day Delivery in Delhi NCR",
     href: "#collections",
   },
   {
     id: "banner-2",
-    desktopSrc: "/banner/banner2.png",
-    mobileSrc: "/banner/mobilebanner2.png",
+    desktopSrc: "/banner/vape-shop-delhi-same-day-delivery-banner.webp",
+    mobileSrc: "/banner/vape-shop-delhi-pod-delivery-mobile-banner.webp",
     alt: "Best Online Vape Store in Delhi - Authentic Nicotine Salts, Refillable Pods and Doorstep Delivery Across Delhi",
     href: "/vapes",
   },
@@ -140,6 +140,7 @@ export default function HeroSlider() {
                       width={1600}
                       height={600}
                       priority={isPriority}
+                      loading={isPriority ? "eager" : "lazy"}
                       sizes="(max-width: 1280px) 100vw, 1280px"
                       className="h-auto w-full object-cover"
                     />
@@ -153,6 +154,7 @@ export default function HeroSlider() {
                       width={800}
                       height={900}
                       priority={isPriority}
+                      loading={isPriority ? "eager" : "lazy"}
                       sizes="100vw"
                       className="h-auto w-full object-cover"
                     />

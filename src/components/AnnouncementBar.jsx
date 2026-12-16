@@ -75,7 +75,9 @@ export default function AnnouncementBar() {
       <div className="py-2.5">
         <div className="animate-announcement">
           <AnnouncementItems prefix="track-a" />
-          <AnnouncementItems prefix="track-b" />
+          <div aria-hidden="true">
+            <AnnouncementItems prefix="track-b" />
+          </div>
         </div>
       </div>
     </aside>

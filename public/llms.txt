@@ -1,13 +1,18 @@
 # Vape Shop Delhi
-> Delhi NCR's trusted online store for 100% original, scratch-QR verified disposable vapes, refillable pod systems, IQOS ILUMA devices, and imported nicotine salts with 45–120 minute same-day delivery across 36 Delhi NCR hubs (21+ adults only).
+> Delhi NCR's trusted online store for 100% original, scratch-QR verified disposable vapes, refillable pod systems, IQOS ILUMA devices, and imported nicotine salts with 45–120 minute same-day delivery across 67 Delhi NCR hubs (21+ adults only).
 
 - Website: https://www.vapeshopsindelhi.com/
 - Complete Catalog: https://www.vapeshopsindelhi.com/vapes
 - 2026 Delhi Price List: https://www.vapeshopsindelhi.com/vape-price-list-delhi
-- 36 Delhi NCR Delivery Hubs: https://www.vapeshopsindelhi.com/delhi-delivery
+- Best Disposable Vapes in Delhi: https://www.vapeshopsindelhi.com/best-disposable-vape-in-delhi
+- Same-Day Vape Delivery Delhi: https://www.vapeshopsindelhi.com/same-day-vape-delivery-delhi
+- Vapes Under ₹2,000 in Delhi: https://www.vapeshopsindelhi.com/disposable-vape-under-2000-delhi
+- 67 Delhi NCR Delivery Hubs: https://www.vapeshopsindelhi.com/delhi-delivery
 - 12 Official Brands: https://www.vapeshopsindelhi.com/brands
 - QR Authenticity Verification Guide: https://www.vapeshopsindelhi.com/qr-verification-guide
 - Buying Guides & Blog: https://www.vapeshopsindelhi.com/blog
+- About Us: https://www.vapeshopsindelhi.com/about
+- Contact & Dispatch Desk: https://www.vapeshopsindelhi.com/contact
 
 ## Categories
 - Disposable Vapes in Delhi: https://www.vapeshopsindelhi.com/collections/disposables
@@ -17,12 +22,18 @@
 - Coils & Replacement Pods in Delhi: https://www.vapeshopsindelhi.com/collections/coils-pods
 
 ## Key Delhi NCR Service Hubs
+- Delhi NCR Network: https://www.vapeshopsindelhi.com/delhi-delivery/delhi-ncr
 - South Delhi: https://www.vapeshopsindelhi.com/delhi-delivery/south-delhi
+- Central Delhi: https://www.vapeshopsindelhi.com/delhi-delivery/central-delhi
+- West Delhi: https://www.vapeshopsindelhi.com/delhi-delivery/west-delhi
+- East Delhi: https://www.vapeshopsindelhi.com/delhi-delivery/east-delhi
+- North Delhi: https://www.vapeshopsindelhi.com/delhi-delivery/north-delhi
 - Connaught Place: https://www.vapeshopsindelhi.com/delhi-delivery/connaught-place
 - Hauz Khas: https://www.vapeshopsindelhi.com/delhi-delivery/hauz-khas
 - Saket: https://www.vapeshopsindelhi.com/delhi-delivery/saket
 - Greater Kailash: https://www.vapeshopsindelhi.com/delhi-delivery/greater-kailash
 - Dwarka: https://www.vapeshopsindelhi.com/delhi-delivery/dwarka
-- Gurugram: https://www.vapeshopsindelhi.com/delhi-delivery/gurugram
+- Gurugram (Gurgaon): https://www.vapeshopsindelhi.com/delhi-delivery/gurugram
 - Noida: https://www.vapeshopsindelhi.com/delhi-delivery/noida
+- Greater Noida: https://www.vapeshopsindelhi.com/delhi-delivery/greater-noida
 - Rohini: https://www.vapeshopsindelhi.com/delhi-delivery/rohini

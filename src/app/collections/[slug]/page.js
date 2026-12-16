@@ -5,6 +5,7 @@ import { FiArrowLeft, FiCheckCircle, FiShield } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { CATALOG_ITEMS } from "@/data/catalog";
 import { COLLECTIONS, getCollectionBySlug } from "@/data/collections";
+import { DELHI_LOCATIONS } from "@/data/locations";
 
 export function generateStaticParams() {
   return COLLECTIONS.map((col) => ({ slug: col.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }) {
       canonical: `/collections/${col.slug}`,
     },
     title: {
-      absolute: `${col.seoTitle} | Vape Shop Delhi`,
+      absolute: col.seoTitle,
     },
     description: col.seoDescription,
     keywords: col.keywords,
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }) {
       description: col.seoDescription,
       images: [
         {
-          url: "/banner/banner1.png",
+          url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
           width: 1200,
           height: 630,
           alt: `${col.title} - Vape Shop Delhi`,
@@ -248,6 +249,58 @@ export default async function CollectionPage({ params }) {
               );
             })}
           </div>
+
+          {/* Semantic HTML Collection Buying Guide */}
+          <article className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8 space-y-5">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#001c5c]">
+              Buying Guide: {col.title} at{" "}
+              <span className="text-[#c20117]">Vape Shop Delhi</span>
+            </h2>
+            <p className="text-sm leading-relaxed text-slate-600">
+              {col.intro} All {items.length} models in our{" "}
+              <strong>{col.categoryName}</strong> collection ship directly from
+              our {DELHI_LOCATIONS.length} Delhi NCR dispatch hubs with intact
+              factory shrink-wrap, official scratch-QR verification, plain
+              unmarked boxes, and doorstep Cash on Delivery or UPI.
+            </p>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
+                <h3 className="text-sm font-bold text-[#001c5c]">
+                  Express Same-Day Delhi NCR Hubs
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Available for 45&ndash;120 min dispatch across{" "}
+                  {DELHI_LOCATIONS.slice(0, 6).map((l, idx) => (
+                    <span key={l.slug}>
+                      <Link
+                        href={`/delhi-delivery/${l.slug}`}
+                        className="font-semibold text-[#001c5c] underline decoration-[#c20117]/30 hover:text-[#c20117]"
+                      >
+                        {l.shortName}
+                      </Link>
+                      {idx < 5 ? ", " : "."}
+                    </span>
+                  ))}
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-1.5">
+                <h3 className="text-sm font-bold text-[#001c5c]">
+                  Authenticity &amp; Pricing Resources
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Compare all rates on our{" "}
+                  <Link href="/vape-price-list-delhi" className="font-semibold text-[#c20117] underline">
+                    2026 Delhi Vape Price List
+                  </Link>{" "}
+                  or check our{" "}
+                  <Link href="/qr-verification-guide" className="font-semibold text-[#001c5c] underline">
+                    QR Authenticity Verification Guide
+                  </Link>{" "}
+                  before completing COD payment.
+                </p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
     </div>

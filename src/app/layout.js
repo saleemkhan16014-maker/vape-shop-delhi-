@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Suspense } from "react";
 import Script from "next/script";
 import { StoreProvider } from "@/context/StoreContext";
 import AnnouncementBar from "@/components/AnnouncementBar";
@@ -17,11 +18,11 @@ export const metadata = {
     apple: "/logo.png",
   },
   title: {
-    default: "Vape Shop Delhi — Original Vapes & Same-Day Delivery",
+    default: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
     template: "%s | Vape Shop Delhi",
   },
   description:
-    "Vape Shop Delhi — #1 online vape store in Delhi NCR for 100% original disposable vapes, pod systems, IQOS & nic salts with 2-hour same-day delivery.",
+    "Best Vape Shop in Delhi NCR for 100% QR-verified ELFBAR, IGET, Lost Mary, IQOS & pod kits. 45-120 min discreet same-day delivery with COD & UPI.",
   keywords: [
     "vape shop delhi",
     "best vape shop in delhi",
@@ -38,12 +39,12 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/",
     siteName: "Vape Shop Delhi",
-    title: "Vape Shop Delhi — Original Vapes & Same-Day Delivery in Delhi NCR",
+    title: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
     description:
-      "Shop 100% authentic disposable vapes, pod systems, and e-liquids in Delhi with fast same-day doorstep delivery.",
+      "Shop 100% authentic disposable vapes, pod systems, and e-liquids in Delhi with 45-120 min discreet same-day doorstep delivery.",
     images: [
       {
-        url: "/banner/banner1.png",
+        url: "/banner/vape-shop-delhi-original-vapes-banner.webp",
         width: 1200,
         height: 630,
         alt: "Vape Shop Delhi - Original Vapes & Same-Day Delivery in Delhi NCR",
@@ -52,10 +53,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Delhi — Original Vapes & Same-Day Delivery",
+    title: "Vape Shop Delhi | Original Vapes & 2-Hr Delivery NCR",
     description:
-      "100% QR-verified vapes, pod kits, and nic salts delivered across Delhi NCR.",
-    images: ["/banner/banner1.png"],
+      "100% QR-verified vapes, pod kits, and nic salts delivered across Delhi NCR in 45-120 mins with COD.",
+    images: ["/banner/vape-shop-delhi-original-vapes-banner.webp"],
   },
   robots: {
     index: true,
@@ -87,7 +88,7 @@ const structuredData = {
       },
       image: [
         "https://www.vapeshopsindelhi.com/logo.png",
-        "https://www.vapeshopsindelhi.com/banner/banner1.png",
+        "https://www.vapeshopsindelhi.com/banner/vape-shop-delhi-original-vapes-banner.webp",
       ],
       telephone: "+91-74045-63603",
       contactPoint: {
@@ -145,9 +146,15 @@ const structuredData = {
         "Kalkaji",
         "Aerocity",
         "Gurugram",
+        "Gurgaon",
         "Noida",
+        "Greater Noida",
         "Faridabad",
         "Ghaziabad",
+        "Khan Market",
+        "Nehru Place",
+        "Sarojini Nagar",
+        "Vasundhara",
       ],
       priceRange: "₹₹",
     },
@@ -174,7 +181,9 @@ export default function RootLayout({ children }) {
         />
         <StoreProvider>
           <AnnouncementBar />
-          <Navbar />
+          <Suspense fallback={<div className="h-[72px] sm:h-[84px] border-b border-slate-200 bg-white" />}>
+            <Navbar />
+          </Suspense>
           <main id="main-content" className="flex-1">
             {children}
           </main>

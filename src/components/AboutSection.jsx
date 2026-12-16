@@ -3,9 +3,11 @@ import {
   FiShield,
   FiCheckCircle,
   FiMapPin,
-  FiArrowRight,
+  FiArrowRight, 
 } from "react-icons/fi";
+
 import { FaWhatsapp } from "react-icons/fa";
+ 
 
 const ABOUT_PILLARS = [
   "100% Factory-Sealed & Scratch-QR Verified Stock",

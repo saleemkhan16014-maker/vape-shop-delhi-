@@ -331,13 +331,13 @@ export const BLOG_POSTS = [
     slug: "vape-instant-delivery-delhi-ncr-45-minutes",
     title: "Vape Instant Delivery in Delhi NCR: How to Get Sealed Vapes in 45–90 Minutes",
     excerpt:
-      "Need instant vape delivery in Delhi? Learn how Vape Shop Delhi's 36 hyperlocal dispatch hubs deliver ELFBAR, IGET, Lost Mary & pods across Delhi NCR in under 2 hours.",
+      "Need instant vape delivery in Delhi? Learn how Vape Shop Delhi's 67 hyperlocal dispatch hubs deliver ELFBAR, IGET, Lost Mary & pods across Delhi NCR in under 2 hours.",
     date: "06 May 2026",
     readTime: "4 min read",
     category: "Delhi Delivery",
     author: "VSD Logistics Team",
     introQuote:
-      "Instant vape delivery in Delhi NCR is possible because we operate 36 local courier hubs across South Delhi, CP, Dwarka, Gurugram, and Noida instead of shipping from out-of-state warehouses.",
+      "Instant vape delivery in Delhi NCR is possible because we operate 67 local courier hubs across South Delhi, CP, Dwarka, Gurugram, and Noida instead of shipping from out-of-state warehouses.",
     sections: [
       {
         heading: "Point-to-Point Express Riders (10 AM – 11:30 PM)",
@@ -349,7 +349,7 @@ export const BLOG_POSTS = [
       },
     ],
     summaryAdvice:
-      "Check all 36 instant delivery hubs on our Delhi Delivery page and place your order via WhatsApp.",
+      "Check all 67 instant delivery hubs on our Delhi Delivery page and place your order via WhatsApp.",
   },
   {
     slug: "lost-mary-pineapple-lime-mt35000-review-delhi",
@@ -457,7 +457,7 @@ export const BLOG_POSTS = [
     category: "Delhi Delivery",
     author: "VSD Dispatch Desk",
     introQuote:
-      "Most Delhi buyers prefer inspecting the sealed box and scratch-QR code before paying. Here is how Vape Shop Delhi's Cash on Delivery (COD) and instant UPI handoff works across 57 NCR hubs.",
+      "Most Delhi buyers prefer inspecting the sealed box and scratch-QR code before paying. Here is how Vape Shop Delhi's Cash on Delivery (COD) and instant UPI handoff works across 67 NCR hubs.",
     sections: [
       {
         heading: "1. Zero Prepayment Risk with Doorstep COD & UPI",
@@ -485,7 +485,7 @@ export const BLOG_POSTS = [
     category: "Delhi Delivery",
     author: "VSD Dispatch Desk",
     introQuote:
-      "Our 57 hyperlocal hubs are positioned along Delhi's major Metro corridors so riders beat traffic and reach you in 45–90 minutes.",
+      "Our 67 hyperlocal hubs are positioned along Delhi's major Metro corridors so riders beat traffic and reach you in 45–90 minutes.",
     sections: [
       {
         heading: "Yellow & Violet Line (Central & South Delhi)",

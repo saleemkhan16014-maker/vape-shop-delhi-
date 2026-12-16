@@ -3,6 +3,7 @@ import { FiMapPin, FiClock, FiArrowRight, FiCheckCircle, FiBookOpen } from "reac
 import { DELHI_LOCATIONS } from "@/data/locations";
 import { CATALOG_ITEMS } from "@/data/catalog";
 import { BLOG_POSTS } from "@/data/blogs";
+import DelhiPincodeFinder from "@/components/DelhiPincodeFinder";
 
 export default function DelhiLocationsSection() {
   const popularRates = CATALOG_ITEMS.slice(0, 8);
@@ -36,6 +37,9 @@ export default function DelhiLocationsSection() {
             availability from <strong className="font-semibold text-[#001c5c]">Vape Shop Delhi</strong>.
           </p>
         </div>
+
+        {/* Interactive Pincode & Metro Hub Finder */}
+        <DelhiPincodeFinder />
 
         {/* Top 12 Location Hub Cards */}
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -150,12 +154,20 @@ export default function DelhiLocationsSection() {
                   South Delhi
                 </Link>
                 ,{" "}
-                <Link href="/delhi-delivery/connaught-place" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
-                  Connaught Place
+                <Link href="/delhi-delivery/central-delhi" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                  Central Delhi
                 </Link>
                 ,{" "}
-                <Link href="/delhi-delivery/dwarka" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
-                  Dwarka
+                <Link href="/delhi-delivery/west-delhi" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                  West Delhi
+                </Link>
+                ,{" "}
+                <Link href="/delhi-delivery/east-delhi" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                  East Delhi
+                </Link>
+                ,{" "}
+                <Link href="/delhi-delivery/north-delhi" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
+                  North Delhi
                 </Link>
                 ,{" "}
                 <Link href="/delhi-delivery/gurugram" className="font-semibold text-[#001c5c] underline decoration-[#c20117]/40 hover:text-[#c20117]">
@@ -194,6 +206,26 @@ export default function DelhiLocationsSection() {
               >
                 <span>Full 40-Device Price List</span>
                 <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/best-disposable-vape-in-delhi"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:text-[#c20117]"
+              >
+                Best Disposable Vape in Delhi
+              </Link>
+              <Link
+                href="/same-day-vape-delivery-delhi"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:text-[#c20117]"
+              >
+                Same-Day Vape Delivery Delhi
+              </Link>
+              <Link
+                href="/disposable-vape-under-2000-delhi"
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-[#001c5c] hover:border-[#c20117] hover:text-[#c20117]"
+              >
+                Vapes Under ₹2,000 in Delhi
               </Link>
             </div>
             <div className="overflow-x-auto rounded-xl border border-slate-200">

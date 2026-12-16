@@ -8,10 +8,10 @@ export const metadata = {
     canonical: "/vape-price-list-delhi",
   },
   title: {
-    absolute: "Vape Price in Delhi (2026 Rate List) — ELFBAR, IGET, Lost Mary & IQOS",
+    absolute: "Vape Price in Delhi (2026 List) | Vape Shop Delhi",
   },
   description:
-    "Check updated 2026 vape prices in Delhi NCR at Vape Shop Delhi. Compare ELFBAR, IGET, Lost Mary, Nasty Bolt, IQOS ILUMA & Uwell Caliburn prices with 2-hr delivery & COD.",
+    "Check 2026 vape prices in Delhi NCR at Vape Shop Delhi. Compare ELFBAR, IGET, Lost Mary, Nasty Bolt, IQOS ILUMA & Caliburn prices with 2-hr delivery & COD.",
   keywords: [
     "vape price in delhi",
     "vape rate list delhi",
@@ -25,10 +25,10 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/vape-price-list-delhi",
     siteName: "Vape Shop Delhi",
-    title: "Vape Price in Delhi (2026 Rate List) — ELFBAR, IGET, Lost Mary & IQOS",
+    title: "Vape Price in Delhi (2026 List) | Vape Shop Delhi",
     description:
       "Updated 2026 vape prices in Delhi NCR at Vape Shop Delhi with 2-hour delivery and Cash on Delivery.",
-    images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "Vape Price List Delhi 2026" }],
+    images: [{ url: "/banner/vape-shop-delhi-original-vapes-banner.webp", width: 1200, height: 630, alt: "Vape Price List Delhi 2026" }],
   },
 };
 
@@ -46,11 +46,34 @@ export default function VapePriceListPage() {
     })),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Vape Shop Delhi",
+        item: "https://www.vapeshopsindelhi.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Vape Price List Delhi",
+        item: "https://www.vapeshopsindelhi.com/vape-price-list-delhi",
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <section aria-labelledby="price-list-heading" className="section-spacing bg-white">
@@ -96,7 +119,14 @@ export default function VapePriceListPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
+          <section aria-labelledby="rate-table-heading" className="space-y-4">
+            <h2
+              id="rate-table-heading"
+              className="text-xl sm:text-2xl font-extrabold text-[#001c5c]"
+            >
+              2026 Disposable Vape, Pod Kit &amp; IQOS Rates in Delhi
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-[#001c5c] text-white">
                 <tr>
@@ -143,6 +173,7 @@ export default function VapePriceListPage() {
               </tbody>
             </table>
           </div>
+          </section>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#001c5c]/15 bg-slate-50 p-6">
             <div className="flex items-center gap-3 text-sm font-semibold text-[#001c5c]">

@@ -7,10 +7,10 @@ export const metadata = {
     canonical: "/qr-verification-guide",
   },
   title: {
-    absolute: "How to Verify Original Vape QR Code in Delhi | Vape Shop Delhi",
+    absolute: "Verify Original Vape QR in Delhi | Vape Shop Delhi",
   },
   description:
-    "Step-by-step guide to verify genuine ELFBAR, IGET, Lost Mary, Uwell, Vaporesso & Geekvape scratch-QR codes before paying in Delhi NCR.",
+    "Step-by-step guide to verify genuine ELFBAR, IGET, Lost Mary, Uwell, Vaporesso & Geekvape scratch-QR codes before paying COD/UPI in Delhi NCR.",
   keywords: [
     "verify original vape delhi",
     "elfbar qr verification",
@@ -23,10 +23,10 @@ export const metadata = {
     locale: "en_IN",
     url: "https://www.vapeshopsindelhi.com/qr-verification-guide",
     siteName: "Vape Shop Delhi",
-    title: "How to Verify Original Vape QR Code in Delhi | Vape Shop Delhi",
+    title: "Verify Original Vape QR in Delhi | Vape Shop Delhi",
     description:
       "Verify genuine ELFBAR, IGET, Lost Mary, Uwell & Vaporesso scratch-QR codes before paying in Delhi NCR.",
-    images: [{ url: "/banner/banner1.png", width: 1200, height: 630, alt: "QR Verification Guide - Vape Shop Delhi" }],
+    images: [{ url: "/banner/vape-shop-delhi-original-vapes-banner.webp", width: 1200, height: 630, alt: "QR Verification Guide - Vape Shop Delhi" }],
   },
 };
 
